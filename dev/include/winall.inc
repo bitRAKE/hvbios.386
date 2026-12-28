@@ -1,0 +1,10 @@
+; All Windows 3.1 API families.
+include 'win16.inc'
+include 'commdlg.inc'
+include 'shellapi.inc'
+include 'ddeml.inc'
+include 'ver.inc'
+include 'toolhelp.inc'
+include 'mmsystem.inc'
+include 'ole.inc'
+include 'print.inc'

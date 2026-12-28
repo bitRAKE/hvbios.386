@@ -1,21 +1,13 @@
-; WIN16.INC - what WINDOWS.H was to a C programmer: functions, constants, and the calling conventions.
-; Add more functions by name; the assembler needs no import library.
+; Windows 3.1 applications and DLLs. Add optional headers after this one.
 
 include 'ne.inc'
 include 'cpu/80286.inc'		; Windows 3.1 ran on a 286: no 32-bit registers, and conditional jumps reach 127 bytes
 include 'macro/@@.inc'
 
-import KERNEL, InitTask, WaitEvent, MakeProcInstance, FreeProcInstance, GetVersion, GetWinFlags, GetFreeSpace,\
-	GetNumTasks, Yield, GlobalAlloc, GlobalLock, GlobalUnlock, GlobalFree, WinExec, FatalExit
-
-import USER, InitApp, MessageBox, RegisterClass, CreateWindow, ShowWindow, UpdateWindow, DestroyWindow,\
-	GetMessage, PeekMessage, TranslateMessage, DispatchMessage, DefWindowProc, PostQuitMessage, SendMessage, PostMessage,\
-	BeginPaint, EndPaint, GetDC, ReleaseDC, InvalidateRect, GetClientRect, FillRect,\
-	LoadIcon, LoadCursor, SetCursor, DialogBox, EndDialog, SetTimer, KillTimer, GetTickCount, MessageBeep,\
-	GetFreeSystemResources, GetSysColor, SetWindowText, wsprintf='_WSPRINTF'
-
-import GDI, TextOut, SetTextColor, SetBkColor, SetBkMode, GetTextMetrics, GetStockObject, SelectObject, DeleteObject,\
-	CreateSolidBrush, CreatePen, MoveTo, LineTo, Rectangle, Ellipse
+include 'macro/struct.inc'
+include 'winconst.inc'
+include 'wintypes.inc'
+include 'winapi.inc'
 
 ; ---- calls --------------------------------------------------------------------------------------
 ; Almost every Windows function is FAR PASCAL: arguments are pushed left to right and the function removes them.
@@ -89,56 +81,13 @@ macro endcallback? bytes*
 	retf	bytes
 end macro
 
-; ---- constants ----------------------------------------------------------------------------------
+; Initialize a DWORD field or a DS-relative far pointer using 286 instructions.
+macro setlong? field*, value*
+	mov	word [field], (value) and 0FFFFh
+	mov	word [field+2], ((value) shr 16) and 0FFFFh
+end macro
 
-CW_USEDEFAULT = 8000h
-WS_OVERLAPPED = 0
-WS_POPUP = 80000000h
-WS_CHILD = 40000000h
-WS_VISIBLE = 10000000h
-WS_CAPTION = 0C00000h
-WS_BORDER = 800000h
-WS_SYSMENU = 80000h
-WS_THICKFRAME = 40000h
-WS_MINIMIZEBOX = 20000h
-WS_MAXIMIZEBOX = 10000h
-WS_TABSTOP = 10000h
-WS_OVERLAPPEDWINDOW = WS_CAPTION + WS_SYSMENU + WS_THICKFRAME + WS_MINIMIZEBOX + WS_MAXIMIZEBOX
-DS_MODALFRAME = 80h
-CS_VREDRAW = 1
-CS_HREDRAW = 2
-
-WM_CREATE = 1
-WM_DESTROY = 2
-WM_SIZE = 5
-WM_PAINT = 0Fh
-WM_CLOSE = 10h
-WM_INITDIALOG = 110h
-WM_COMMAND = 111h
-WM_TIMER = 113h
-
-MB_OK = 0
-MB_ICONINFORMATION = 40h
-PM_REMOVE = 1
-IDOK = 1
-IDCANCEL = 2
-IDC_ARROW = 32512
-IDC_WAIT = 32514
-COLOR_WINDOW = 5
-SW_SHOWNORMAL = 1
-
-WF_STANDARD = 10h
-WF_ENHANCED = 20h
-GFSR_GDIRESOURCES = 1
-GFSR_USERRESOURCES = 2
-
-MF_POPUP = 10h
-MF_END = 80h
-MF_SEPARATOR = 0
-
-RT_CURSOR = 1
-RT_BITMAP = 2
-RT_ICON = 3
-RT_MENU = 4
-RT_DIALOG = 5
-RT_GROUP_ICON = 14
+macro setptr? field*, address*
+	mov	word [field], address
+	mov	word [field+2], ds
+end macro

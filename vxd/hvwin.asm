@@ -14,8 +14,7 @@
 include 'win16.inc'
 
 library	'HVWIN','Hyper-V support'
-import	KERNEL, GetCurrentTask, GetWindowsDirectory, lstrcat, GetModuleHandle, GetProcAddress, AllocSelector, PrestoChangoSelector, FreeSelector
-import	USER, DefDriverProc, mouse_event=299, PostAppMessage, ExitWindowsExec, SetWindowsHookEx, UnhookWindowsHookEx, CallNextHookEx
+import	USER, mouse_event=299	; internal USER entry point
 
 HYPERV_DEVICE_ID = 4856h
 
@@ -32,11 +31,6 @@ REQUEST_SHUTDOWN = 1
 REQUEST_RESTART = 2
 REQUEST_TIME = 3
 
-DRV_ENABLE = 2
-DRV_DISABLE = 5
-DRV_FREE = 6
-DRV_EXITAPPLICATION = 0Ch
-WH_GETMESSAGE = 3
 
 segment CODE code preload fixed	; set_cursor is called by interrupts
 

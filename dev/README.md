@@ -1,5 +1,7 @@
 # Writing Windows 3.1 programs with fasmg
 
+See the [Win16 header guide](WIN16.md) and [API index](api.tsv) for packed structures, calling conventions, optional headers and verification.
+
 [flat assembler g](https://github.com/tgrysztar/fasmg) has a DOS version that needs a 32-bit DPMI host. Windows 3.1x in
 386 enhanced mode is one, so fasmg runs in an MS-DOS Prompt with nothing else installed. What it lacked was the "new
 executable" (NE) format of 16-bit Windows. `include/ne.inc` adds that.
@@ -8,6 +10,8 @@ executable" (NE) format of 16-bit Windows. `include/ne.inc` adds that.
 | --- | --- |
 | `include/ne.inc` | NE output: segments, fixups, imports, exports, resources |
 | `include/win16.inc` | API names, constants, `invoke`, `callback` |
+| include/winall.inc | Core plus the eight optional Windows API families |
+| sysinfo/sysinfo.asm | Desktop information and a Windows common file dialog |
 | include/dos.inc | Real-mode DOS, XMS, vectors and Windows broadcasts |
 | include/pm386.inc | Segment and descriptor table layouts for the DOS mode switch |
 | include/mouse33.inc | DOS mouse calls, axes and button records |
@@ -53,7 +57,5 @@ Start `TOUR.EXE` twice.
 
 HELLO and TOUR use 286 instructions and can run in standard mode. fasmg itself needs 386 enhanced mode.
 
-## Limits of ne.inc
-Programs only, no DLLs. Resources have numbers, not names. Fixups cover far calls, far pointers to imports and segment
-selectors. Imports are by name unless you give an ordinal (`import USER, MessageBox=1`); ordinals, and the functions in `win16.inc`
-that the two programs do not use, have not been tried yet.
+## NE output
+Use program for an executable or library for a DLL or installable driver. Resources use numeric identifiers. Fixups cover far calls, pointers to imports and segment selectors. The generated headers supply named imports. For extra entries you can specify an ordinal, as HVWIN does for mouse_event.

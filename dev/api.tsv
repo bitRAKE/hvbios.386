@@ -1,0 +1,1006 @@
+Include	Module	Name	Export	Ordinal	Return and convention	Arguments
+winapi.inc	KERNEL	InitTask	INITTASK	91	startup	registers
+winapi.inc	KERNEL	WaitEvent	WAITEVENT	30	startup	WORD
+winapi.inc	USER	InitApp	INITAPP	5	startup	WORD
+winapi.inc	KERNEL	GetVersion	GETVERSION	3	DWORD _far _pascal	void
+winapi.inc	KERNEL	GetFreeSpace	GETFREESPACE	169	DWORD _far _pascal	UINT
+winapi.inc	KERNEL	GetCurrentPDB	GETCURRENTPDB	37	UINT _far _pascal	void
+winapi.inc	KERNEL	GetWindowsDirectory	GETWINDOWSDIRECTORY	134	UINT _far _pascal	LPSTR, UINT
+winapi.inc	KERNEL	GetSystemDirectory	GETSYSTEMDIRECTORY	135	UINT _far _pascal	LPSTR, UINT
+winapi.inc	USER	GetFreeSystemResources	GETFREESYSTEMRESOURCES	284	UINT _far _pascal	UINT
+winapi.inc	KERNEL	GetWinFlags	GETWINFLAGS	132	DWORD _far _pascal	void
+winapi.inc	KERNEL	GetDOSEnvironment	GETDOSENVIRONMENT	131	LPSTR _far _pascal	void
+winapi.inc	USER	GetCurrentTime	GETCURRENTTIME	15	DWORD _far _pascal	void
+winapi.inc	USER	GetTickCount	GETTICKCOUNT	13	DWORD _far _pascal	void
+winapi.inc	USER	GetTimerResolution	GETTIMERRESOLUTION	14	DWORD _far _pascal	void
+winapi.inc	KERNEL	LogError	LOGERROR	324	void _far _pascal	UINT err, void _far* lpInfo
+winapi.inc	KERNEL	LogParamError	LOGPARAMERROR	325	void _far _pascal	UINT err, FARPROC lpfn, void _far* param
+winapi.inc	KERNEL	GetWinDebugInfo	GETWINDEBUGINFO	355	BOOL _far _pascal	WINDEBUGINFO _far* lpwdi, UINT flags
+winapi.inc	KERNEL	SetWinDebugInfo	SETWINDEBUGINFO	356	BOOL _far _pascal	const WINDEBUGINFO _far* lpwdi
+winapi.inc	KERNEL	FatalExit	FATALEXIT	1	void _far _pascal	int
+winapi.inc	KERNEL	FatalAppExit	FATALAPPEXIT	137	void _far _pascal	UINT, LPCSTR
+winapi.inc	USER	ExitWindows	EXITWINDOWS	7	BOOL _far _pascal	DWORD dwReturnCode, UINT wReserved
+winapi.inc	USER	ExitWindowsExec	EXITWINDOWSEXEC	246	BOOL _far _pascal	LPCSTR, LPCSTR
+winapi.inc	KERNEL	DebugBreak	DEBUGBREAK	203	void _far _pascal	void
+winapi.inc	KERNEL	OutputDebugString	OUTPUTDEBUGSTRING	115	void _far _pascal	LPCSTR
+winapi.inc	KERNEL	SetErrorMode	SETERRORMODE	107	UINT _far _pascal	UINT
+winapi.inc	KERNEL	IsBadReadPtr	ISBADREADPTR	334	BOOL _far _pascal	const void _far* lp, UINT cb
+winapi.inc	KERNEL	IsBadWritePtr	ISBADWRITEPTR	335	BOOL _far _pascal	void _far* lp, UINT cb
+winapi.inc	KERNEL	IsBadHugeReadPtr	ISBADHUGEREADPTR	346	BOOL _far _pascal	const void _huge* lp, DWORD cb
+winapi.inc	KERNEL	IsBadHugeWritePtr	ISBADHUGEWRITEPTR	347	BOOL _far _pascal	void _huge* lp, DWORD cb
+winapi.inc	KERNEL	IsBadCodePtr	ISBADCODEPTR	336	BOOL _far _pascal	FARPROC lpfn
+winapi.inc	KERNEL	IsBadStringPtr	ISBADSTRINGPTR	337	BOOL _far _pascal	const void _far* lpsz, UINT cchMax
+winapi.inc	KERNEL	Catch	CATCH	55	int _far _pascal	int _far*
+winapi.inc	KERNEL	Throw	THROW	56	void _far _pascal	const int _far*, int
+winapi.inc	KERNEL	SwitchStackBack	SWITCHSTACKBACK	109	void _far _pascal	void
+winapi.inc	KERNEL	SwitchStackTo	SWITCHSTACKTO	108	void _far _pascal	UINT, UINT, UINT
+winapi.inc	KERNEL	GetExpWinVer	GETEXPWINVER	167	long _far _pascal	HINSTANCE
+winapi.inc	KERNEL	LoadModule	LOADMODULE	45	HINSTANCE _far _pascal	LPCSTR, LPVOID
+winapi.inc	KERNEL	FreeModule	FREEMODULE	46	BOOL _far _pascal	HINSTANCE
+winapi.inc	KERNEL	LoadLibrary	LOADLIBRARY	95	HINSTANCE _far _pascal	LPCSTR
+winapi.inc	KERNEL	FreeLibrary	FREELIBRARY	96	void _far _pascal	HINSTANCE
+winapi.inc	KERNEL	WinExec	WINEXEC	166	UINT _far _pascal	LPCSTR, UINT
+winapi.inc	KERNEL	GetModuleHandle	GETMODULEHANDLE	47	HMODULE _far _pascal	LPCSTR
+winapi.inc	KERNEL	GetModuleUsage	GETMODULEUSAGE	48	int _far _pascal	HINSTANCE
+winapi.inc	KERNEL	GetModuleFileName	GETMODULEFILENAME	49	int _far _pascal	HINSTANCE, LPSTR, int
+winapi.inc	KERNEL	GetProcAddress	GETPROCADDRESS	50	FARPROC _far _pascal	HINSTANCE, LPCSTR
+winapi.inc	KERNEL	GetInstanceData	GETINSTANCEDATA	54	int _far _pascal	HINSTANCE, BYTE*, int
+winapi.inc	KERNEL	GetCodeHandle	GETCODEHANDLE	93	HGLOBAL _far _pascal	FARPROC
+winapi.inc	KERNEL	GetCodeInfo	GETCODEINFO	104	void _far _pascal	FARPROC lpProc, SEGINFO _far* lpSegInfo
+winapi.inc	KERNEL	MakeProcInstance	MAKEPROCINSTANCE	51	FARPROC _far _pascal	FARPROC, HINSTANCE
+winapi.inc	KERNEL	FreeProcInstance	FREEPROCINSTANCE	52	void _far _pascal	FARPROC
+winapi.inc	KERNEL	SetSwapAreaSize	SETSWAPAREASIZE	106	long _far _pascal	UINT
+winapi.inc	KERNEL	SwapRecording	SWAPRECORDING	204	void _far _pascal	UINT
+winapi.inc	KERNEL	ValidateCodeSegments	VALIDATECODESEGMENTS	100	void _far _pascal	void
+winapi.inc	KERNEL	GetNumTasks	GETNUMTASKS	152	UINT _far _pascal	void
+winapi.inc	KERNEL	IsTask	ISTASK	320	BOOL _far _pascal	HTASK
+winapi.inc	KERNEL	GetCurrentTask	GETCURRENTTASK	36	HTASK _far _pascal	void
+winapi.inc	KERNEL	SetPriority	SETPRIORITY	32	int _far _pascal	HTASK, int
+winapi.inc	KERNEL	Yield	YIELD	29	void _far _pascal	void
+winapi.inc	KERNEL	DirectedYield	DIRECTEDYIELD	150	void _far _pascal	HTASK
+winapi.inc	KERNEL	GetAppCompatFlags	GETAPPCOMPATFLAGS	354	DWORD _far _pascal	HTASK
+winapi.inc	KERNEL	GlobalAlloc	GLOBALALLOC	15	HGLOBAL _far _pascal	UINT, DWORD
+winapi.inc	KERNEL	GlobalReAlloc	GLOBALREALLOC	16	HGLOBAL _far _pascal	HGLOBAL, DWORD, UINT
+winapi.inc	KERNEL	GlobalFree	GLOBALFREE	17	HGLOBAL _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalDosAlloc	GLOBALDOSALLOC	184	DWORD _far _pascal	DWORD
+winapi.inc	KERNEL	GlobalDosFree	GLOBALDOSFREE	185	UINT _far _pascal	UINT
+winapi.inc	KERNEL	GlobalLock	GLOBALLOCK	18	char _far* _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalUnlock	GLOBALUNLOCK	19	BOOL _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalSize	GLOBALSIZE	20	DWORD _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalHandle	GLOBALHANDLE	21	DWORD _far _pascal	UINT
+winapi.inc	KERNEL	GlobalFlags	GLOBALFLAGS	22	UINT _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalWire	GLOBALWIRE	111	char _far* _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalUnWire	GLOBALUNWIRE	112	BOOL _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalPageLock	GLOBALPAGELOCK	191	UINT _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalPageUnlock	GLOBALPAGEUNLOCK	192	UINT _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalFix	GLOBALFIX	197	void _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalUnfix	GLOBALUNFIX	198	void _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalLRUNewest	GLOBALLRUNEWEST	164	HGLOBAL _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalLRUOldest	GLOBALLRUOLDEST	163	HGLOBAL _far _pascal	HGLOBAL
+winapi.inc	KERNEL	GlobalCompact	GLOBALCOMPACT	25	DWORD _far _pascal	DWORD
+winapi.inc	KERNEL	GlobalNotify	GLOBALNOTIFY	154	void _far _pascal	GNOTIFYPROC
+winapi.inc	KERNEL	LockSegment	LOCKSEGMENT	23	HGLOBAL _far _pascal	UINT
+winapi.inc	KERNEL	UnlockSegment	UNLOCKSEGMENT	24	void _far _pascal	UINT
+winapi.inc	KERNEL	AllocSelector	ALLOCSELECTOR	175	UINT _far _pascal	UINT
+winapi.inc	KERNEL	FreeSelector	FREESELECTOR	176	UINT _far _pascal	UINT
+winapi.inc	KERNEL	AllocDStoCSAlias	ALLOCDSTOCSALIAS	171	UINT _far _pascal	UINT
+winapi.inc	KERNEL	PrestoChangoSelector	PRESTOCHANGOSELECTOR	177	UINT _far _pascal	UINT sourceSel, UINT destSel
+winapi.inc	KERNEL	GetSelectorBase	GETSELECTORBASE	186	DWORD _far _pascal	UINT
+winapi.inc	KERNEL	SetSelectorBase	SETSELECTORBASE	187	UINT _far _pascal	UINT, DWORD
+winapi.inc	KERNEL	GetSelectorLimit	GETSELECTORLIMIT	188	DWORD _far _pascal	UINT
+winapi.inc	KERNEL	SetSelectorLimit	SETSELECTORLIMIT	189	UINT _far _pascal	UINT, DWORD
+winapi.inc	KERNEL	LimitEmsPages	LIMITEMSPAGES	156	void _far _pascal	DWORD
+winapi.inc	KERNEL	ValidateFreeSpaces	VALIDATEFREESPACES	200	void _far _pascal	void
+winapi.inc	KERNEL	LocalAlloc	LOCALALLOC	5	HLOCAL _far _pascal	UINT, UINT
+winapi.inc	KERNEL	LocalReAlloc	LOCALREALLOC	6	HLOCAL _far _pascal	HLOCAL, UINT, UINT
+winapi.inc	KERNEL	LocalFree	LOCALFREE	7	HLOCAL _far _pascal	HLOCAL
+winapi.inc	KERNEL	LocalLock	LOCALLOCK	8	char _near* _far _pascal	HLOCAL
+winapi.inc	KERNEL	LocalUnlock	LOCALUNLOCK	9	BOOL _far _pascal	HLOCAL
+winapi.inc	KERNEL	LocalSize	LOCALSIZE	10	UINT _far _pascal	HLOCAL
+winapi.inc	KERNEL	LocalHandle	LOCALHANDLE	11	HLOCAL _far _pascal	UINT
+winapi.inc	KERNEL	LocalHandleDelta	LOCALHANDLEDELTA	310	UINT _far _pascal	UINT
+winapi.inc	KERNEL	LocalFlags	LOCALFLAGS	12	UINT _far _pascal	HLOCAL
+winapi.inc	KERNEL	LocalInit	LOCALINIT	4	BOOL _far _pascal	UINT, UINT, UINT
+winapi.inc	KERNEL	LocalCompact	LOCALCOMPACT	13	UINT _far _pascal	UINT
+winapi.inc	KERNEL	LocalShrink	LOCALSHRINK	121	UINT _far _pascal	HLOCAL, UINT
+winapi.inc	KERNEL	LocalNotify	LOCALNOTIFY	14	LNOTIFYPROC _far _pascal	LNOTIFYPROC
+winapi.inc	KERNEL	OpenFile	OPENFILE	74	HFILE _far _pascal	LPCSTR, OFSTRUCT _far*, UINT
+winapi.inc	KERNEL	_lopen	_LOPEN	85	HFILE _far _pascal	LPCSTR, int
+winapi.inc	KERNEL	_lcreat	_LCREAT	83	HFILE _far _pascal	LPCSTR, int
+winapi.inc	KERNEL	_lclose	_LCLOSE	81	HFILE _far _pascal	HFILE
+winapi.inc	KERNEL	_llseek	_LLSEEK	84	long _far _pascal	HFILE, long, int
+winapi.inc	KERNEL	_lread	_LREAD	82	UINT _far _pascal	HFILE, void _huge*, UINT
+winapi.inc	KERNEL	_lwrite	_LWRITE	86	UINT _far _pascal	HFILE, const void _huge*, UINT
+winapi.inc	KERNEL	_hread	_HREAD	349	long _far _pascal	HFILE, void _huge*, long
+winapi.inc	KERNEL	_hwrite	_HWRITE	350	long _far _pascal	HFILE, const void _huge*, long
+winapi.inc	KERNEL	DeletePathname	DELETEPATHNAME	76	UINT _far _pascal	LPCSTR
+winapi.inc	KERNEL	GetTempFileName	GETTEMPFILENAME	97	int _far _pascal	BYTE, LPCSTR, UINT, LPSTR
+winapi.inc	KERNEL	GetTempDrive	GETTEMPDRIVE	92	BYTE _far _pascal	char
+winapi.inc	KERNEL	GetDriveType	GETDRIVETYPE	136	UINT _far _pascal	int
+winapi.inc	KERNEL	SetHandleCount	SETHANDLECOUNT	199	UINT _far _pascal	UINT
+winapi.inc	USER	WNetAddConnection	WNETADDCONNECTION	517	UINT _far _pascal	LPSTR, LPSTR, LPSTR
+winapi.inc	USER	WNetGetConnection	WNETGETCONNECTION	512	UINT _far _pascal	LPSTR, LPSTR, UINT _far*
+winapi.inc	USER	WNetCancelConnection	WNETCANCELCONNECTION	518	UINT _far _pascal	LPSTR, BOOL
+winapi.inc	KERNEL	FindResource	FINDRESOURCE	60	HRSRC _far _pascal	HINSTANCE, LPCSTR, LPCSTR
+winapi.inc	KERNEL	LoadResource	LOADRESOURCE	61	HGLOBAL _far _pascal	HINSTANCE, HRSRC
+winapi.inc	KERNEL	FreeResource	FREERESOURCE	63	BOOL _far _pascal	HGLOBAL
+winapi.inc	KERNEL	LockResource	LOCKRESOURCE	62	char _far* _far _pascal	HGLOBAL
+winapi.inc	KERNEL	SizeofResource	SIZEOFRESOURCE	65	DWORD _far _pascal	HINSTANCE, HRSRC
+winapi.inc	KERNEL	AccessResource	ACCESSRESOURCE	64	int _far _pascal	HINSTANCE, HRSRC
+winapi.inc	KERNEL	AllocResource	ALLOCRESOURCE	66	HGLOBAL _far _pascal	HINSTANCE, HRSRC, DWORD
+winapi.inc	KERNEL	SetResourceHandler	SETRESOURCEHANDLER	67	RSRCHDLRPROC _far _pascal	HINSTANCE, LPCSTR, RSRCHDLRPROC
+winapi.inc	KERNEL	InitAtomTable	INITATOMTABLE	68	BOOL _far _pascal	int
+winapi.inc	KERNEL	AddAtom	ADDATOM	70	ATOM _far _pascal	LPCSTR
+winapi.inc	KERNEL	DeleteAtom	DELETEATOM	71	ATOM _far _pascal	ATOM
+winapi.inc	KERNEL	FindAtom	FINDATOM	69	ATOM _far _pascal	LPCSTR
+winapi.inc	KERNEL	GetAtomName	GETATOMNAME	72	UINT _far _pascal	ATOM, LPSTR, int
+winapi.inc	USER	GlobalAddAtom	GLOBALADDATOM	268	ATOM _far _pascal	LPCSTR
+winapi.inc	USER	GlobalDeleteAtom	GLOBALDELETEATOM	269	ATOM _far _pascal	ATOM
+winapi.inc	USER	GlobalFindAtom	GLOBALFINDATOM	270	ATOM _far _pascal	LPCSTR
+winapi.inc	USER	GlobalGetAtomName	GLOBALGETATOMNAME	271	UINT _far _pascal	ATOM, LPSTR, int
+winapi.inc	KERNEL	GetAtomHandle	GETATOMHANDLE	73	HLOCAL _far _pascal	ATOM
+winapi.inc	KERNEL	GetProfileInt	GETPROFILEINT	57	UINT _far _pascal	LPCSTR, LPCSTR, int
+winapi.inc	KERNEL	GetProfileString	GETPROFILESTRING	58	int _far _pascal	LPCSTR, LPCSTR, LPCSTR, LPSTR, int
+winapi.inc	KERNEL	WriteProfileString	WRITEPROFILESTRING	59	BOOL _far _pascal	LPCSTR, LPCSTR, LPCSTR
+winapi.inc	KERNEL	GetPrivateProfileInt	GETPRIVATEPROFILEINT	127	UINT _far _pascal	LPCSTR, LPCSTR, int, LPCSTR
+winapi.inc	KERNEL	GetPrivateProfileString	GETPRIVATEPROFILESTRING	128	int _far _pascal	LPCSTR, LPCSTR, LPCSTR, LPSTR, int, LPCSTR
+winapi.inc	KERNEL	WritePrivateProfileString	WRITEPRIVATEPROFILESTRING	129	BOOL _far _pascal	LPCSTR, LPCSTR, LPCSTR, LPCSTR
+winapi.inc	KEYBOARD	AnsiToOem	ANSITOOEM	5	void _far _pascal	const char _huge*, char _huge*
+winapi.inc	KEYBOARD	OemToAnsi	OEMTOANSI	6	void _far _pascal	const char _huge*, char _huge*
+winapi.inc	KEYBOARD	AnsiToOemBuff	ANSITOOEMBUFF	134	void _far _pascal	LPCSTR, LPSTR, UINT
+winapi.inc	KEYBOARD	OemToAnsiBuff	OEMTOANSIBUFF	135	void _far _pascal	LPCSTR, LPSTR, UINT
+winapi.inc	USER	AnsiNext	ANSINEXT	472	LPSTR _far _pascal	LPCSTR
+winapi.inc	USER	AnsiPrev	ANSIPREV	473	LPSTR _far _pascal	LPCSTR, LPCSTR
+winapi.inc	USER	AnsiUpper	ANSIUPPER	431	LPSTR _far _pascal	LPSTR
+winapi.inc	USER	AnsiLower	ANSILOWER	432	LPSTR _far _pascal	LPSTR
+winapi.inc	USER	AnsiUpperBuff	ANSIUPPERBUFF	437	UINT _far _pascal	LPSTR, UINT
+winapi.inc	USER	AnsiLowerBuff	ANSILOWERBUFF	438	UINT _far _pascal	LPSTR, UINT
+winapi.inc	USER	IsCharAlpha	ISCHARALPHA	433	BOOL _far _pascal	char
+winapi.inc	USER	IsCharAlphaNumeric	ISCHARALPHANUMERIC	434	BOOL _far _pascal	char
+winapi.inc	USER	IsCharUpper	ISCHARUPPER	435	BOOL _far _pascal	char
+winapi.inc	USER	IsCharLower	ISCHARLOWER	436	BOOL _far _pascal	char
+winapi.inc	USER	lstrcmp	LSTRCMP	430	int _far _pascal	LPCSTR, LPCSTR
+winapi.inc	USER	lstrcmpi	LSTRCMPI	471	int _far _pascal	LPCSTR, LPCSTR
+winapi.inc	KERNEL	lstrcpy	LSTRCPY	88	LPSTR _far _pascal	LPSTR, LPCSTR
+winapi.inc	KERNEL	lstrcat	LSTRCAT	89	LPSTR _far _pascal	LPSTR, LPCSTR
+winapi.inc	KERNEL	lstrlen	LSTRLEN	90	int _far _pascal	LPCSTR
+winapi.inc	KERNEL	lstrcpyn	LSTRCPYN	353	LPSTR _far _pascal	LPSTR, LPCSTR, int
+winapi.inc	KERNEL	hmemcpy	HMEMCPY	348	void _far _pascal	void _huge*, const void _huge*, long
+winapi.inc	KERNEL	IsDBCSLeadByte	ISDBCSLEADBYTE	207	BOOL _far _pascal	BYTE
+winapi.inc	USER	LoadString	LOADSTRING	176	int _far _pascal	HINSTANCE, UINT, LPSTR, int
+winapi.inc	KEYBOARD	OemKeyScan	OEMKEYSCAN	128	DWORD _far _pascal	UINT
+winapi.inc	KEYBOARD	VkKeyScan	VKKEYSCAN	129	UINT _far _pascal	UINT
+winapi.inc	KEYBOARD	GetKeyboardType	GETKEYBOARDTYPE	130	int _far _pascal	int
+winapi.inc	KEYBOARD	MapVirtualKey	MAPVIRTUALKEY	131	UINT _far _pascal	UINT, UINT
+winapi.inc	KEYBOARD	GetKBCodePage	GETKBCODEPAGE	132	int _far _pascal	void
+winapi.inc	KEYBOARD	GetKeyNameText	GETKEYNAMETEXT	133	int _far _pascal	long, LPSTR, int
+winapi.inc	KEYBOARD	ToAscii	TOASCII	4	int _far _pascal	UINT wVirtKey, UINT wScanCode, BYTE _far* lpKeyState, DWORD _far* lpChar, UINT wFlags
+winapi.inc	GDI	CreateDC	CREATEDC	53	HDC _far _pascal	LPCSTR, LPCSTR, LPCSTR, const void _far*
+winapi.inc	GDI	CreateIC	CREATEIC	153	HDC _far _pascal	LPCSTR, LPCSTR, LPCSTR, const void _far*
+winapi.inc	GDI	CreateCompatibleDC	CREATECOMPATIBLEDC	52	HDC _far _pascal	HDC
+winapi.inc	GDI	DeleteDC	DELETEDC	68	BOOL _far _pascal	HDC
+winapi.inc	GDI	GetDCOrg	GETDCORG	79	DWORD _far _pascal	HDC
+winapi.inc	GDI	SetDCOrg	SETDCORG	117	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	SaveDC	SAVEDC	30	int _far _pascal	HDC
+winapi.inc	GDI	RestoreDC	RESTOREDC	39	BOOL _far _pascal	HDC, int
+winapi.inc	GDI	SetEnvironment	SETENVIRONMENT	132	int _far _pascal	LPCSTR, const void _far*, UINT
+winapi.inc	GDI	GetEnvironment	GETENVIRONMENT	133	int _far _pascal	LPCSTR, void _far*, UINT
+winapi.inc	GDI	MulDiv	MULDIV	128	int _far _pascal	int, int, int
+winapi.inc	GDI	SetBoundsRect	SETBOUNDSRECT	193	UINT _far _pascal	HDC hDC, const RECT _far* lprcBounds, UINT flags
+winapi.inc	GDI	GetBoundsRect	GETBOUNDSRECT	194	UINT _far _pascal	HDC hDC, RECT _far* lprcBounds, UINT flags
+winapi.inc	GDI	GetDeviceCaps	GETDEVICECAPS	80	int _far _pascal	HDC, int
+winapi.inc	GDI	SetMapMode	SETMAPMODE	3	int _far _pascal	HDC, int
+winapi.inc	GDI	GetMapMode	GETMAPMODE	81	int _far _pascal	HDC
+winapi.inc	GDI	SetWindowOrg	SETWINDOWORG	11	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	GetWindowOrg	GETWINDOWORG	97	DWORD _far _pascal	HDC
+winapi.inc	GDI	SetWindowExt	SETWINDOWEXT	12	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	GetWindowExt	GETWINDOWEXT	96	DWORD _far _pascal	HDC
+winapi.inc	GDI	OffsetWindowOrg	OFFSETWINDOWORG	15	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	ScaleWindowExt	SCALEWINDOWEXT	16	DWORD _far _pascal	HDC, int, int, int, int
+winapi.inc	GDI	SetViewportOrg	SETVIEWPORTORG	13	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	GetViewportOrg	GETVIEWPORTORG	95	DWORD _far _pascal	HDC
+winapi.inc	GDI	SetViewportExt	SETVIEWPORTEXT	14	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	GetViewportExt	GETVIEWPORTEXT	94	DWORD _far _pascal	HDC
+winapi.inc	GDI	OffsetViewportOrg	OFFSETVIEWPORTORG	17	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	ScaleViewportExt	SCALEVIEWPORTEXT	18	DWORD _far _pascal	HDC, int, int, int, int
+winapi.inc	GDI	SetWindowOrgEx	SETWINDOWORGEX	482	BOOL _far _pascal	HDC, int, int, POINT _far*
+winapi.inc	GDI	GetWindowOrgEx	GETWINDOWORGEX	475	BOOL _far _pascal	HDC, POINT _far*
+winapi.inc	GDI	SetWindowExtEx	SETWINDOWEXTEX	481	BOOL _far _pascal	HDC, int, int, SIZE _far*
+winapi.inc	GDI	GetWindowExtEx	GETWINDOWEXTEX	474	BOOL _far _pascal	HDC, SIZE _far*
+winapi.inc	GDI	OffsetWindowOrgEx	OFFSETWINDOWORGEX	477	BOOL _far _pascal	HDC, int, int, POINT _far*
+winapi.inc	GDI	ScaleWindowExtEx	SCALEWINDOWEXTEX	485	BOOL _far _pascal	HDC, int, int, int, int, SIZE _far*
+winapi.inc	GDI	SetViewportExtEx	SETVIEWPORTEXTEX	479	BOOL _far _pascal	HDC, int, int, SIZE _far*
+winapi.inc	GDI	GetViewportExtEx	GETVIEWPORTEXTEX	472	BOOL _far _pascal	HDC, SIZE _far*
+winapi.inc	GDI	SetViewportOrgEx	SETVIEWPORTORGEX	480	BOOL _far _pascal	HDC, int, int, POINT _far*
+winapi.inc	GDI	GetViewportOrgEx	GETVIEWPORTORGEX	473	BOOL _far _pascal	HDC, POINT _far*
+winapi.inc	GDI	OffsetViewportOrgEx	OFFSETVIEWPORTORGEX	476	BOOL _far _pascal	HDC, int, int, POINT _far*
+winapi.inc	GDI	ScaleViewportExtEx	SCALEVIEWPORTEXTEX	484	BOOL _far _pascal	HDC, int, int, int, int, SIZE _far*
+winapi.inc	GDI	DPtoLP	DPTOLP	67	BOOL _far _pascal	HDC, POINT _far*, int
+winapi.inc	GDI	LPtoDP	LPTODP	99	BOOL _far _pascal	HDC, POINT _far*, int
+winapi.inc	GDI	SetRelAbs	SETRELABS	5	int _far _pascal	HDC, int
+winapi.inc	GDI	GetRelAbs	GETRELABS	86	int _far _pascal	HDC
+winapi.inc	GDI	GetNearestColor	GETNEARESTCOLOR	154	COLORREF _far _pascal	HDC, COLORREF
+winapi.inc	USER	GetSysColor	GETSYSCOLOR	180	COLORREF _far _pascal	int
+winapi.inc	USER	SetSysColors	SETSYSCOLORS	181	void _far _pascal	int, const int _far*, const COLORREF _far*
+winapi.inc	GDI	GetStockObject	GETSTOCKOBJECT	87	HGDIOBJ _far _pascal	int
+winapi.inc	GDI	IsGDIObject	ISGDIOBJECT	462	BOOL _far _pascal	HGDIOBJ
+winapi.inc	GDI	DeleteObject	DELETEOBJECT	69	BOOL _far _pascal	HGDIOBJ
+winapi.inc	GDI	SelectObject	SELECTOBJECT	45	HGDIOBJ _far _pascal	HDC, HGDIOBJ
+winapi.inc	GDI	GetObject	GETOBJECT	82	int _far _pascal	HGDIOBJ, int, void _far*
+winapi.inc	GDI	UnrealizeObject	UNREALIZEOBJECT	150	BOOL _far _pascal	HGDIOBJ
+winapi.inc	GDI	EnumObjects	ENUMOBJECTS	71	int _far _pascal	HDC, int, GOBJENUMPROC, LPSTR
+winapi.inc	GDI	CreatePen	CREATEPEN	61	HPEN _far _pascal	int, int, COLORREF
+winapi.inc	GDI	CreatePenIndirect	CREATEPENINDIRECT	62	HPEN _far _pascal	LOGPEN _far*
+winapi.inc	GDI	CreateSolidBrush	CREATESOLIDBRUSH	66	HBRUSH _far _pascal	COLORREF
+winapi.inc	GDI	CreateHatchBrush	CREATEHATCHBRUSH	58	HBRUSH _far _pascal	int, COLORREF
+winapi.inc	GDI	CreatePatternBrush	CREATEPATTERNBRUSH	60	HBRUSH _far _pascal	HBITMAP
+winapi.inc	GDI	CreateDIBPatternBrush	CREATEDIBPATTERNBRUSH	445	HBRUSH _far _pascal	HGLOBAL, UINT
+winapi.inc	GDI	CreateBrushIndirect	CREATEBRUSHINDIRECT	50	HBRUSH _far _pascal	LOGBRUSH _far*
+winapi.inc	GDI	SetBrushOrg	SETBRUSHORG	148	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	GetBrushOrg	GETBRUSHORG	149	DWORD _far _pascal	HDC
+winapi.inc	GDI	GetBrushOrgEx	GETBRUSHORGEX	469	BOOL _far _pascal	HDC, POINT _far*
+winapi.inc	GDI	CreateRectRgn	CREATERECTRGN	64	HRGN _far _pascal	int, int, int, int
+winapi.inc	GDI	CreateRectRgnIndirect	CREATERECTRGNINDIRECT	65	HRGN _far _pascal	const RECT _far*
+winapi.inc	GDI	CreateEllipticRgnIndirect	CREATEELLIPTICRGNINDIRECT	55	HRGN _far _pascal	const RECT _far*
+winapi.inc	GDI	CreateEllipticRgn	CREATEELLIPTICRGN	54	HRGN _far _pascal	int, int, int, int
+winapi.inc	GDI	CreatePolygonRgn	CREATEPOLYGONRGN	63	HRGN _far _pascal	const POINT _far*, int, int
+winapi.inc	GDI	CreatePolyPolygonRgn	CREATEPOLYPOLYGONRGN	451	HRGN _far _pascal	const POINT _far*, const int _far*, int, int
+winapi.inc	GDI	CreateRoundRectRgn	CREATEROUNDRECTRGN	444	HRGN _far _pascal	int, int, int, int, int, int
+winapi.inc	GDI	SetRectRgn	SETRECTRGN	172	void _far _pascal	HRGN, int, int, int, int
+winapi.inc	GDI	CombineRgn	COMBINERGN	47	int _far _pascal	HRGN, HRGN, HRGN, int
+winapi.inc	GDI	EqualRgn	EQUALRGN	72	BOOL _far _pascal	HRGN, HRGN
+winapi.inc	GDI	OffsetRgn	OFFSETRGN	101	int _far _pascal	HRGN, int, int
+winapi.inc	GDI	GetRgnBox	GETRGNBOX	134	int _far _pascal	HRGN, RECT _far*
+winapi.inc	GDI	RectInRegion	RECTINREGION	181	BOOL _far _pascal	HRGN, const RECT _far*
+winapi.inc	GDI	PtInRegion	PTINREGION	161	BOOL _far _pascal	HRGN, int, int
+winapi.inc	GDI	CreatePalette	CREATEPALETTE	360	HPALETTE _far _pascal	const LOGPALETTE _far*
+winapi.inc	USER	SelectPalette	SELECTPALETTE	282	HPALETTE _far _pascal	HDC, HPALETTE, BOOL
+winapi.inc	USER	RealizePalette	REALIZEPALETTE	283	UINT _far _pascal	HDC
+winapi.inc	GDI	UpdateColors	UPDATECOLORS	366	int _far _pascal	HDC
+winapi.inc	GDI	AnimatePalette	ANIMATEPALETTE	367	void _far _pascal	HPALETTE, UINT, UINT, const PALETTEENTRY _far*
+winapi.inc	GDI	SetPaletteEntries	SETPALETTEENTRIES	364	UINT _far _pascal	HPALETTE, UINT, UINT, const PALETTEENTRY _far*
+winapi.inc	GDI	GetPaletteEntries	GETPALETTEENTRIES	363	UINT _far _pascal	HPALETTE, UINT, UINT, PALETTEENTRY _far*
+winapi.inc	GDI	GetNearestPaletteIndex	GETNEARESTPALETTEINDEX	370	UINT _far _pascal	HPALETTE, COLORREF
+winapi.inc	GDI	ResizePalette	RESIZEPALETTE	368	BOOL _far _pascal	HPALETTE, UINT
+winapi.inc	GDI	GetSystemPaletteEntries	GETSYSTEMPALETTEENTRIES	375	UINT _far _pascal	HDC, UINT, UINT, PALETTEENTRY _far*
+winapi.inc	GDI	GetSystemPaletteUse	GETSYSTEMPALETTEUSE	374	UINT _far _pascal	HDC
+winapi.inc	GDI	SetSystemPaletteUse	SETSYSTEMPALETTEUSE	373	UINT _far _pascal	HDC, UINT
+winapi.inc	GDI	SelectClipRgn	SELECTCLIPRGN	44	int _far _pascal	HDC, HRGN
+winapi.inc	GDI	GetClipBox	GETCLIPBOX	77	int _far _pascal	HDC, RECT _far*
+winapi.inc	GDI	IntersectClipRect	INTERSECTCLIPRECT	22	int _far _pascal	HDC, int, int, int, int
+winapi.inc	GDI	OffsetClipRgn	OFFSETCLIPRGN	32	int _far _pascal	HDC, int, int
+winapi.inc	GDI	ExcludeClipRect	EXCLUDECLIPRECT	21	int _far _pascal	HDC, int, int, int, int
+winapi.inc	GDI	PtVisible	PTVISIBLE	103	BOOL _far _pascal	HDC, int, int
+winapi.inc	GDI	RectVisible	RECTVISIBLE	104	BOOL _far _pascal	HDC, const RECT _far*
+winapi.inc	GDI	SetDCHook	SETDCHOOK	190	BOOL _far _pascal	HDC hDC, DCHOOKPROC lpNewProc, DWORD data
+winapi.inc	GDI	GetDCHook	GETDCHOOK	191	DWORD _far _pascal	HDC hDC, DCHOOKPROC _far* lplpproc
+winapi.inc	GDI	SetHookFlags	SETHOOKFLAGS	192	UINT _far _pascal	HDC hDC, UINT flags
+winapi.inc	GDI	MoveTo	MOVETO	20	DWORD _far _pascal	HDC, int, int
+winapi.inc	GDI	GetCurrentPosition	GETCURRENTPOSITION	78	DWORD _far _pascal	HDC
+winapi.inc	GDI	MoveToEx	MOVETOEX	483	BOOL _far _pascal	HDC, int, int, POINT _far*
+winapi.inc	GDI	GetCurrentPositionEx	GETCURRENTPOSITIONEX	470	BOOL _far _pascal	HDC, POINT _far*
+winapi.inc	GDI	LineTo	LINETO	19	BOOL _far _pascal	HDC, int, int
+winapi.inc	GDI	Polyline	POLYLINE	37	BOOL _far _pascal	HDC, const POINT _far*, int
+winapi.inc	GDI	LineDDA	LINEDDA	100	void _far _pascal	int, int, int, int, LINEDDAPROC, LPARAM
+winapi.inc	GDI	Rectangle	RECTANGLE	27	BOOL _far _pascal	HDC, int, int, int, int
+winapi.inc	GDI	RoundRect	ROUNDRECT	28	BOOL _far _pascal	HDC, int, int, int, int, int, int
+winapi.inc	GDI	Ellipse	ELLIPSE	24	BOOL _far _pascal	HDC, int, int, int, int
+winapi.inc	GDI	Arc	ARC	23	BOOL _far _pascal	HDC, int, int, int, int, int, int, int, int
+winapi.inc	GDI	Chord	CHORD	348	BOOL _far _pascal	HDC, int, int, int, int, int, int, int, int
+winapi.inc	GDI	Pie	PIE	26	BOOL _far _pascal	HDC, int, int, int, int, int, int, int, int
+winapi.inc	GDI	Polygon	POLYGON	36	BOOL _far _pascal	HDC, const POINT _far*, int
+winapi.inc	GDI	PolyPolygon	POLYPOLYGON	450	BOOL _far _pascal	HDC, const POINT _far*, int _far*, int
+winapi.inc	GDI	SetPolyFillMode	SETPOLYFILLMODE	6	int _far _pascal	HDC, int
+winapi.inc	GDI	GetPolyFillMode	GETPOLYFILLMODE	84	int _far _pascal	HDC
+winapi.inc	GDI	FloodFill	FLOODFILL	25	BOOL _far _pascal	HDC, int, int, COLORREF
+winapi.inc	GDI	ExtFloodFill	EXTFLOODFILL	372	BOOL _far _pascal	HDC, int, int, COLORREF, UINT
+winapi.inc	GDI	FillRgn	FILLRGN	40	BOOL _far _pascal	HDC, HRGN, HBRUSH
+winapi.inc	GDI	FrameRgn	FRAMERGN	41	BOOL _far _pascal	HDC, HRGN, HBRUSH, int, int
+winapi.inc	GDI	InvertRgn	INVERTRGN	42	BOOL _far _pascal	HDC, HRGN
+winapi.inc	GDI	PaintRgn	PAINTRGN	43	BOOL _far _pascal	HDC, HRGN
+winapi.inc	USER	FillRect	FILLRECT	81	int _far _pascal	HDC, const RECT _far*, HBRUSH
+winapi.inc	USER	FrameRect	FRAMERECT	83	int _far _pascal	HDC, const RECT _far*, HBRUSH
+winapi.inc	USER	InvertRect	INVERTRECT	82	void _far _pascal	HDC, const RECT _far*
+winapi.inc	USER	DrawFocusRect	DRAWFOCUSRECT	466	void _far _pascal	HDC, const RECT _far*
+winapi.inc	GDI	FastWindowFrame	FASTWINDOWFRAME	400	BOOL _far _pascal	HDC, const RECT _far*, UINT, UINT, DWORD
+winapi.inc	GDI	TextOut	TEXTOUT	33	BOOL _far _pascal	HDC, int, int, LPCSTR, int
+winapi.inc	USER	TabbedTextOut	TABBEDTEXTOUT	196	long _far _pascal	HDC, int, int, LPCSTR, int, int, int _far*, int
+winapi.inc	GDI	ExtTextOut	EXTTEXTOUT	351	BOOL _far _pascal	HDC, int, int, UINT, const RECT _far*, LPCSTR, UINT, int _far*
+winapi.inc	GDI	GetTextExtent	GETTEXTEXTENT	91	DWORD _far _pascal	HDC, LPCSTR, int
+winapi.inc	USER	GetTabbedTextExtent	GETTABBEDTEXTEXTENT	197	DWORD _far _pascal	HDC, LPCSTR, int, int, int _far*
+winapi.inc	GDI	GetTextExtentPoint	GETTEXTEXTENTPOINT	471	BOOL _far _pascal	HDC, LPCSTR, int, SIZE _far*
+winapi.inc	USER	DrawText	DRAWTEXT	85	int _far _pascal	HDC, LPCSTR, int, RECT _far*, UINT
+winapi.inc	USER	GrayString	GRAYSTRING	185	BOOL _far _pascal	HDC, HBRUSH, GRAYSTRINGPROC, LPARAM, int, int, int, int, int
+winapi.inc	GDI	GetCharWidth	GETCHARWIDTH	350	BOOL _far _pascal	HDC, UINT, UINT, int _far*
+winapi.inc	GDI	SetTextColor	SETTEXTCOLOR	9	COLORREF _far _pascal	HDC, COLORREF
+winapi.inc	GDI	GetTextColor	GETTEXTCOLOR	90	COLORREF _far _pascal	HDC
+winapi.inc	GDI	SetBkColor	SETBKCOLOR	1	COLORREF _far _pascal	HDC, COLORREF
+winapi.inc	GDI	GetBkColor	GETBKCOLOR	75	COLORREF _far _pascal	HDC
+winapi.inc	GDI	SetBkMode	SETBKMODE	2	int _far _pascal	HDC, int
+winapi.inc	GDI	GetBkMode	GETBKMODE	76	int _far _pascal	HDC
+winapi.inc	GDI	SetTextAlign	SETTEXTALIGN	346	UINT _far _pascal	HDC, UINT
+winapi.inc	GDI	GetTextAlign	GETTEXTALIGN	345	UINT _far _pascal	HDC
+winapi.inc	GDI	SetTextCharacterExtra	SETTEXTCHARACTEREXTRA	8	int _far _pascal	HDC, int
+winapi.inc	GDI	GetTextCharacterExtra	GETTEXTCHARACTEREXTRA	89	int _far _pascal	HDC
+winapi.inc	GDI	SetTextJustification	SETTEXTJUSTIFICATION	10	int _far _pascal	HDC, int, int
+winapi.inc	GDI	CreateFont	CREATEFONT	56	HFONT _far _pascal	int, int, int, int, int, BYTE, BYTE, BYTE, BYTE, BYTE, BYTE, BYTE, BYTE, LPCSTR
+winapi.inc	GDI	CreateFontIndirect	CREATEFONTINDIRECT	57	HFONT _far _pascal	const LOGFONT _far*
+winapi.inc	GDI	SetMapperFlags	SETMAPPERFLAGS	349	DWORD _far _pascal	HDC, DWORD
+winapi.inc	GDI	AddFontResource	ADDFONTRESOURCE	119	int _far _pascal	LPCSTR
+winapi.inc	GDI	RemoveFontResource	REMOVEFONTRESOURCE	136	BOOL _far _pascal	LPCSTR
+winapi.inc	GDI	GetTextFace	GETTEXTFACE	92	int _far _pascal	HDC, int, LPSTR
+winapi.inc	GDI	GetAspectRatioFilter	GETASPECTRATIOFILTER	353	DWORD _far _pascal	HDC
+winapi.inc	GDI	GetAspectRatioFilterEx	GETASPECTRATIOFILTEREX	486	BOOL _far _pascal	HDC, SIZE _far*
+winapi.inc	GDI	GetTextMetrics	GETTEXTMETRICS	93	BOOL _far _pascal	HDC, TEXTMETRIC _far*
+winapi.inc	GDI	GetOutlineTextMetrics	GETOUTLINETEXTMETRICS	308	WORD _far _pascal	HDC, UINT, OUTLINETEXTMETRIC _far*
+winapi.inc	GDI	EnumFonts	ENUMFONTS	70	int _far _pascal	HDC, LPCSTR, OLDFONTENUMPROC, LPSTR
+winapi.inc	GDI	EnumFontFamilies	ENUMFONTFAMILIES	330	int _far _pascal	HDC, LPCSTR, FONTENUMPROC, LPSTR
+winapi.inc	GDI	ConvertOutlineFontFile	CONVERTOUTLINEFONTFILE	312	DWORD _far _pascal	LPCSTR, LPCSTR, LPCSTR
+winapi.inc	GDI	GetFontData	GETFONTDATA	311	DWORD _far _pascal	HDC, DWORD, DWORD, void _far*, DWORD
+winapi.inc	GDI	CreateScalableFontResource	CREATESCALABLEFONTRESOURCE	310	BOOL _far _pascal	UINT, LPCSTR, LPCSTR, LPCSTR
+winapi.inc	GDI	GetGlyphOutline	GETGLYPHOUTLINE	309	DWORD _far _pascal	HDC, UINT, UINT, GLYPHMETRICS _far*, DWORD, void _far*, const MAT2 _far*
+winapi.inc	GDI	EngineMakeFontDir	ENGINEMAKEFONTDIR	306	DWORD _far _pascal	HDC, LPFONTDIR, LPCSTR
+winapi.inc	GDI	GetCharABCWidths	GETCHARABCWIDTHS	307	BOOL _far _pascal	HDC, UINT, UINT, ABC _far*
+winapi.inc	GDI	GetKerningPairs	GETKERNINGPAIRS	332	int _far _pascal	HDC, int, KERNINGPAIR _far*
+winapi.inc	GDI	GetRasterizerCaps	GETRASTERIZERCAPS	313	BOOL _far _pascal	RASTERIZER_STATUS _far*, int
+winapi.inc	GDI	CreateBitmap	CREATEBITMAP	48	HBITMAP _far _pascal	int, int, UINT, UINT, const void _far*
+winapi.inc	GDI	CreateBitmapIndirect	CREATEBITMAPINDIRECT	49	HBITMAP _far _pascal	BITMAP _far* 
+winapi.inc	GDI	CreateCompatibleBitmap	CREATECOMPATIBLEBITMAP	51	HBITMAP _far _pascal	HDC, int, int
+winapi.inc	GDI	CreateDiscardableBitmap	CREATEDISCARDABLEBITMAP	156	HBITMAP _far _pascal	HDC, int, int
+winapi.inc	GDI	CreateDIBitmap	CREATEDIBITMAP	442	HBITMAP _far _pascal	HDC, BITMAPINFOHEADER _far*, DWORD, const void _far*, BITMAPINFO _far*, UINT
+winapi.inc	USER	LoadBitmap	LOADBITMAP	175	HBITMAP _far _pascal	HINSTANCE, LPCSTR
+winapi.inc	GDI	BitBlt	BITBLT	34	BOOL _far _pascal	HDC, int, int, int, int, HDC, int, int, DWORD
+winapi.inc	GDI	PatBlt	PATBLT	29	BOOL _far _pascal	HDC, int, int, int, int, DWORD
+winapi.inc	GDI	StretchBlt	STRETCHBLT	35	BOOL _far _pascal	HDC, int, int, int, int, HDC, int, int, int, int, DWORD
+winapi.inc	GDI	StretchDIBits	STRETCHDIBITS	439	int _far _pascal	HDC, int, int, int, int, int, int, int, int, const void _far*, LPBITMAPINFO, UINT, DWORD
+winapi.inc	GDI	SetPixel	SETPIXEL	31	COLORREF _far _pascal	HDC, int, int, COLORREF
+winapi.inc	GDI	GetPixel	GETPIXEL	83	COLORREF _far _pascal	HDC, int, int
+winapi.inc	GDI	SetStretchBltMode	SETSTRETCHBLTMODE	7	int _far _pascal	HDC, int
+winapi.inc	GDI	GetStretchBltMode	GETSTRETCHBLTMODE	88	int _far _pascal	HDC
+winapi.inc	GDI	SetBitmapDimension	SETBITMAPDIMENSION	163	DWORD _far _pascal	HBITMAP, int, int
+winapi.inc	GDI	GetBitmapDimension	GETBITMAPDIMENSION	162	DWORD _far _pascal	HBITMAP
+winapi.inc	GDI	SetBitmapDimensionEx	SETBITMAPDIMENSIONEX	478	BOOL _far _pascal	HBITMAP, int, int, SIZE _far*
+winapi.inc	GDI	GetBitmapDimensionEx	GETBITMAPDIMENSIONEX	468	BOOL _far _pascal	HBITMAP, SIZE _far*
+winapi.inc	GDI	SetROP2	SETROP2	4	int _far _pascal	HDC, int
+winapi.inc	GDI	GetROP2	GETROP2	85	int _far _pascal	HDC
+winapi.inc	GDI	SetBitmapBits	SETBITMAPBITS	106	long _far _pascal	HBITMAP, DWORD, const void _far*
+winapi.inc	GDI	GetBitmapBits	GETBITMAPBITS	74	long _far _pascal	HBITMAP, long, void _far*
+winapi.inc	GDI	SetDIBits	SETDIBITS	440	int _far _pascal	HDC, HBITMAP, UINT, UINT, const void _far*, BITMAPINFO _far*, UINT
+winapi.inc	GDI	GetDIBits	GETDIBITS	441	int _far _pascal	HDC, HBITMAP, UINT, UINT, void _far*, BITMAPINFO _far*, UINT
+winapi.inc	GDI	SetDIBitsToDevice	SETDIBITSTODEVICE	443	int _far _pascal	HDC, int, int, int, int, int, int, UINT, UINT, void _far*, BITMAPINFO _far*, UINT
+winapi.inc	GDI	CreateMetaFile	CREATEMETAFILE	125	HDC _far _pascal	LPCSTR
+winapi.inc	GDI	CloseMetaFile	CLOSEMETAFILE	126	HMETAFILE _far _pascal	HDC
+winapi.inc	GDI	GetMetaFile	GETMETAFILE	124	HMETAFILE _far _pascal	LPCSTR
+winapi.inc	GDI	DeleteMetaFile	DELETEMETAFILE	127	BOOL _far _pascal	HMETAFILE
+winapi.inc	GDI	CopyMetaFile	COPYMETAFILE	151	HMETAFILE _far _pascal	HMETAFILE, LPCSTR
+winapi.inc	GDI	PlayMetaFile	PLAYMETAFILE	123	BOOL _far _pascal	HDC, HMETAFILE
+winapi.inc	GDI	GetMetaFileBits	GETMETAFILEBITS	159	HGLOBAL _far _pascal	HMETAFILE
+winapi.inc	GDI	SetMetaFileBits	SETMETAFILEBITS	160	HMETAFILE _far _pascal	HGLOBAL
+winapi.inc	GDI	SetMetaFileBitsBetter	SETMETAFILEBITSBETTER	196	HMETAFILE _far _pascal	HGLOBAL
+winapi.inc	GDI	PlayMetaFileRecord	PLAYMETAFILERECORD	176	void _far _pascal	HDC, HANDLETABLE _far*, METARECORD _far*, UINT
+winapi.inc	GDI	EnumMetaFile	ENUMMETAFILE	175	BOOL _far _pascal	HDC, HMETAFILE, MFENUMPROC, LPARAM
+winapi.inc	GDI	StartDoc	STARTDOC	377	int _far _pascal	HDC, DOCINFO _far*
+winapi.inc	GDI	StartPage	STARTPAGE	379	int _far _pascal	HDC
+winapi.inc	GDI	EndPage	ENDPAGE	380	int _far _pascal	HDC
+winapi.inc	GDI	EndDoc	ENDDOC	378	int _far _pascal	HDC
+winapi.inc	GDI	AbortDoc	ABORTDOC	382	int _far _pascal	HDC
+winapi.inc	GDI	SetAbortProc	SETABORTPROC	381	int _far _pascal	HDC, ABORTPROC
+winapi.inc	GDI	SpoolFile	SPOOLFILE	254	HANDLE _far _pascal	LPSTR, LPSTR, LPSTR, LPSTR
+winapi.inc	GDI	QueryJob	QUERYJOB	248	BOOL _far _pascal	HANDLE, int
+winapi.inc	GDI	QueryAbort	QUERYABORT	155	BOOL _far _pascal	HDC, int
+winapi.inc	GDI	Escape	ESCAPE	38	int _far _pascal	HDC, int, int, LPCSTR, void _far*
+winapi.inc	USER	GetSystemMetrics	GETSYSTEMMETRICS	179	int _far _pascal	int
+winapi.inc	USER	GetDoubleClickTime	GETDOUBLECLICKTIME	21	UINT _far _pascal	void
+winapi.inc	USER	SetDoubleClickTime	SETDOUBLECLICKTIME	20	void _far _pascal	UINT
+winapi.inc	USER	SystemParametersInfo	SYSTEMPARAMETERSINFO	483	BOOL _far _pascal	UINT, UINT, void _far*, UINT
+winapi.inc	USER	SetRect	SETRECT	72	void _far _pascal	RECT _far*, int, int, int, int
+winapi.inc	USER	SetRectEmpty	SETRECTEMPTY	73	void _far _pascal	RECT _far*
+winapi.inc	USER	CopyRect	COPYRECT	74	void _far _pascal	RECT _far*, const RECT _far*
+winapi.inc	USER	IsRectEmpty	ISRECTEMPTY	75	BOOL _far _pascal	const RECT _far*
+winapi.inc	USER	EqualRect	EQUALRECT	244	BOOL _far _pascal	const RECT _far*, const RECT _far*
+winapi.inc	USER	IntersectRect	INTERSECTRECT	79	BOOL _far _pascal	RECT _far*, const RECT _far*, const RECT _far*
+winapi.inc	USER	UnionRect	UNIONRECT	80	BOOL _far _pascal	RECT _far*, const RECT _far*, const RECT _far*
+winapi.inc	USER	SubtractRect	SUBTRACTRECT	373	BOOL _far _pascal	RECT _far*, const RECT _far*, const RECT _far*
+winapi.inc	USER	OffsetRect	OFFSETRECT	77	void _far _pascal	RECT _far*, int, int
+winapi.inc	USER	InflateRect	INFLATERECT	78	void _far _pascal	RECT _far*, int, int
+winapi.inc	USER	PtInRect	PTINRECT	76	BOOL _far _pascal	const RECT _far*, POINT
+winapi.inc	USER	RegisterWindowMessage	REGISTERWINDOWMESSAGE	118	UINT _far _pascal	LPCSTR
+winapi.inc	USER	GetMessage	GETMESSAGE	108	BOOL _far _pascal	MSG _far*, HWND, UINT, UINT
+winapi.inc	USER	PeekMessage	PEEKMESSAGE	109	BOOL _far _pascal	MSG _far*, HWND, UINT, UINT, UINT
+winapi.inc	USER	WaitMessage	WAITMESSAGE	112	void _far _pascal	void
+winapi.inc	USER	GetMessagePos	GETMESSAGEPOS	119	DWORD _far _pascal	void
+winapi.inc	USER	GetMessageTime	GETMESSAGETIME	120	long _far _pascal	void
+winapi.inc	USER	GetMessageExtraInfo	GETMESSAGEEXTRAINFO	288	LPARAM _far _pascal	void
+winapi.inc	USER	TranslateMessage	TRANSLATEMESSAGE	113	BOOL _far _pascal	const MSG _far*
+winapi.inc	USER	DispatchMessage	DISPATCHMESSAGE	114	long _far _pascal	const MSG _far*
+winapi.inc	USER	SetMessageQueue	SETMESSAGEQUEUE	266	BOOL _far _pascal	int
+winapi.inc	USER	GetInputState	GETINPUTSTATE	335	BOOL _far _pascal	void
+winapi.inc	USER	GetQueueStatus	GETQUEUESTATUS	334	DWORD _far _pascal	UINT flags
+winapi.inc	USER	PostMessage	POSTMESSAGE	110	BOOL _far _pascal	HWND, UINT, WPARAM, LPARAM
+winapi.inc	USER	SendMessage	SENDMESSAGE	111	LRESULT _far _pascal	HWND, UINT, WPARAM, LPARAM
+winapi.inc	USER	PostAppMessage	POSTAPPMESSAGE	116	BOOL _far _pascal	HTASK, UINT, WPARAM, LPARAM
+winapi.inc	USER	ReplyMessage	REPLYMESSAGE	115	void _far _pascal	LRESULT
+winapi.inc	USER	InSendMessage	INSENDMESSAGE	192	BOOL _far _pascal	void
+winapi.inc	USER	CallMsgFilter	CALLMSGFILTER	123	BOOL _far _pascal	MSG _far*, int
+winapi.inc	USER	PostQuitMessage	POSTQUITMESSAGE	6	void _far _pascal	int
+winapi.inc	USER	RegisterClass	REGISTERCLASS	57	ATOM _far _pascal	const WNDCLASS _far*
+winapi.inc	USER	UnregisterClass	UNREGISTERCLASS	403	BOOL _far _pascal	LPCSTR, HINSTANCE
+winapi.inc	USER	GetClassInfo	GETCLASSINFO	404	BOOL _far _pascal	HINSTANCE, LPCSTR, WNDCLASS _far*
+winapi.inc	USER	GetClassName	GETCLASSNAME	58	int _far _pascal	HWND, LPSTR, int
+winapi.inc	USER	GetClassWord	GETCLASSWORD	129	WORD _far _pascal	HWND, int
+winapi.inc	USER	SetClassWord	SETCLASSWORD	130	WORD _far _pascal	HWND, int, WORD
+winapi.inc	USER	GetClassLong	GETCLASSLONG	131	long _far _pascal	HWND, int
+winapi.inc	USER	SetClassLong	SETCLASSLONG	132	long _far _pascal	HWND, int, long
+winapi.inc	USER	IsWindow	ISWINDOW	47	BOOL _far _pascal	HWND
+winapi.inc	USER	CreateWindowEx	CREATEWINDOWEX	452	HWND _far _pascal	DWORD, LPCSTR, LPCSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, void _far*
+winapi.inc	USER	CreateWindow	CREATEWINDOW	41	HWND _far _pascal	LPCSTR, LPCSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, void _far*
+winapi.inc	USER	DestroyWindow	DESTROYWINDOW	53	BOOL _far _pascal	HWND
+winapi.inc	USER	GetWindowTask	GETWINDOWTASK	224	HTASK _far _pascal	HWND
+winapi.inc	USER	IsChild	ISCHILD	48	BOOL _far _pascal	HWND, HWND
+winapi.inc	USER	GetParent	GETPARENT	46	HWND _far _pascal	HWND
+winapi.inc	USER	SetParent	SETPARENT	233	HWND _far _pascal	HWND, HWND
+winapi.inc	USER	IsWindowVisible	ISWINDOWVISIBLE	49	BOOL _far _pascal	HWND
+winapi.inc	USER	ShowWindow	SHOWWINDOW	42	BOOL _far _pascal	HWND, int
+winapi.inc	USER	EnableWindow	ENABLEWINDOW	34	BOOL _far _pascal	HWND,BOOL
+winapi.inc	USER	IsWindowEnabled	ISWINDOWENABLED	35	BOOL _far _pascal	HWND
+winapi.inc	USER	SetWindowText	SETWINDOWTEXT	37	void _far _pascal	HWND, LPCSTR
+winapi.inc	USER	GetWindowText	GETWINDOWTEXT	36	int _far _pascal	HWND, LPSTR, int
+winapi.inc	USER	GetWindowTextLength	GETWINDOWTEXTLENGTH	38	int _far _pascal	HWND
+winapi.inc	USER	GetWindowWord	GETWINDOWWORD	133	WORD _far _pascal	HWND, int
+winapi.inc	USER	SetWindowWord	SETWINDOWWORD	134	WORD _far _pascal	HWND, int, WORD
+winapi.inc	USER	GetWindowLong	GETWINDOWLONG	135	long _far _pascal	HWND, int
+winapi.inc	USER	SetWindowLong	SETWINDOWLONG	136	long _far _pascal	HWND, int, long
+winapi.inc	USER	GetClientRect	GETCLIENTRECT	33	void _far _pascal	HWND, RECT _far*
+winapi.inc	USER	GetWindowRect	GETWINDOWRECT	32	void _far _pascal	HWND, RECT _far*
+winapi.inc	USER	GetWindowPlacement	GETWINDOWPLACEMENT	370	BOOL _far _pascal	HWND, WINDOWPLACEMENT _far*
+winapi.inc	USER	SetWindowPlacement	SETWINDOWPLACEMENT	371	BOOL _far _pascal	HWND, const WINDOWPLACEMENT _far*
+winapi.inc	USER	SetWindowPos	SETWINDOWPOS	232	BOOL _far _pascal	HWND, HWND, int, int, int, int, UINT
+winapi.inc	USER	BeginDeferWindowPos	BEGINDEFERWINDOWPOS	259	HDWP _far _pascal	int
+winapi.inc	USER	DeferWindowPos	DEFERWINDOWPOS	260	HDWP _far _pascal	HDWP, HWND, HWND, int, int, int, int, UINT
+winapi.inc	USER	EndDeferWindowPos	ENDDEFERWINDOWPOS	261	BOOL _far _pascal	HDWP
+winapi.inc	USER	MoveWindow	MOVEWINDOW	56	BOOL _far _pascal	HWND, int, int, int, int, BOOL
+winapi.inc	USER	BringWindowToTop	BRINGWINDOWTOTOP	45	BOOL _far _pascal	HWND
+winapi.inc	USER	DefWindowProc	DEFWINDOWPROC	107	LRESULT _far _pascal	HWND, UINT, WPARAM, LPARAM
+winapi.inc	USER	CallWindowProc	CALLWINDOWPROC	122	LRESULT _far _pascal	FARPROC, HWND, UINT, WPARAM, LPARAM
+winapi.inc	USER	AdjustWindowRect	ADJUSTWINDOWRECT	102	void _far _pascal	RECT _far*, DWORD, BOOL
+winapi.inc	USER	AdjustWindowRectEx	ADJUSTWINDOWRECTEX	454	void _far _pascal	RECT _far*, DWORD, BOOL, DWORD
+winapi.inc	USER	FlashWindow	FLASHWINDOW	105	BOOL _far _pascal	HWND, BOOL
+winapi.inc	USER	ShowOwnedPopups	SHOWOWNEDPOPUPS	265	void _far _pascal	HWND, BOOL
+winapi.inc	USER	OpenIcon	OPENICON	44	BOOL _far _pascal	HWND
+winapi.inc	USER	CloseWindow	CLOSEWINDOW	43	void _far _pascal	HWND
+winapi.inc	USER	AnyPopup	ANYPOPUP	52	BOOL _far _pascal	void
+winapi.inc	USER	IsIconic	ISICONIC	31	BOOL _far _pascal	HWND
+winapi.inc	USER	IsZoomed	ISZOOMED	272	BOOL _far _pascal	HWND
+winapi.inc	USER	ClientToScreen	CLIENTTOSCREEN	28	void _far _pascal	HWND, POINT _far*
+winapi.inc	USER	ScreenToClient	SCREENTOCLIENT	29	void _far _pascal	HWND, POINT _far*
+winapi.inc	USER	MapWindowPoints	MAPWINDOWPOINTS	258	void _far _pascal	HWND hwndFrom, HWND hwndTo, POINT _far* lppt, UINT cpt
+winapi.inc	USER	WindowFromPoint	WINDOWFROMPOINT	30	HWND _far _pascal	POINT
+winapi.inc	USER	ChildWindowFromPoint	CHILDWINDOWFROMPOINT	191	HWND _far _pascal	HWND, POINT
+winapi.inc	USER	GetDesktopWindow	GETDESKTOPWINDOW	286	HWND _far _pascal	void
+winapi.inc	USER	FindWindow	FINDWINDOW	50	HWND _far _pascal	LPCSTR, LPCSTR
+winapi.inc	USER	EnumWindows	ENUMWINDOWS	54	BOOL _far _pascal	WNDENUMPROC, LPARAM
+winapi.inc	USER	EnumChildWindows	ENUMCHILDWINDOWS	55	BOOL _far _pascal	HWND, WNDENUMPROC, LPARAM
+winapi.inc	USER	EnumTaskWindows	ENUMTASKWINDOWS	225	BOOL _far _pascal	HTASK, WNDENUMPROC, LPARAM
+winapi.inc	USER	GetTopWindow	GETTOPWINDOW	229	HWND _far _pascal	HWND
+winapi.inc	USER	GetWindow	GETWINDOW	262	HWND _far _pascal	HWND, UINT
+winapi.inc	USER	GetNextWindow	GETNEXTWINDOW	230	HWND _far _pascal	HWND, UINT
+winapi.inc	USER	GetNextQueueWindow	GETNEXTQUEUEWINDOW	274	HWND _far _pascal	HWND, int
+winapi.inc	USER	SetProp	SETPROP	26	BOOL _far _pascal	HWND, LPCSTR, HANDLE
+winapi.inc	USER	GetProp	GETPROP	25	HANDLE _far _pascal	HWND, LPCSTR
+winapi.inc	USER	RemoveProp	REMOVEPROP	24	HANDLE _far _pascal	HWND, LPCSTR
+winapi.inc	USER	EnumProps	ENUMPROPS	27	int _far _pascal	HWND, PROPENUMPROC
+winapi.inc	USER	GetDC	GETDC	66	HDC _far _pascal	HWND
+winapi.inc	USER	ReleaseDC	RELEASEDC	68	int _far _pascal	HWND, HDC
+winapi.inc	USER	GetWindowDC	GETWINDOWDC	67	HDC _far _pascal	HWND
+winapi.inc	USER	GetDCEx	GETDCEX	359	HDC _far _pascal	register HWND hwnd, HRGN hrgnClip, DWORD flags
+winapi.inc	USER	BeginPaint	BEGINPAINT	39	HDC _far _pascal	HWND, PAINTSTRUCT _far*
+winapi.inc	USER	EndPaint	ENDPAINT	40	void _far _pascal	HWND, const PAINTSTRUCT _far*
+winapi.inc	USER	UpdateWindow	UPDATEWINDOW	124	void _far _pascal	HWND
+winapi.inc	USER	ExcludeUpdateRgn	EXCLUDEUPDATERGN	238	int _far _pascal	HDC, HWND
+winapi.inc	USER	LockWindowUpdate	LOCKWINDOWUPDATE	294	BOOL _far _pascal	HWND hwndLock
+winapi.inc	USER	GetUpdateRect	GETUPDATERECT	190	BOOL _far _pascal	HWND, RECT _far*, BOOL
+winapi.inc	USER	GetUpdateRgn	GETUPDATERGN	237	int _far _pascal	HWND, HRGN, BOOL
+winapi.inc	USER	InvalidateRect	INVALIDATERECT	125	void _far _pascal	HWND, const RECT _far*, BOOL
+winapi.inc	USER	ValidateRect	VALIDATERECT	127	void _far _pascal	HWND, const RECT _far*
+winapi.inc	USER	InvalidateRgn	INVALIDATERGN	126	void _far _pascal	HWND, HRGN, BOOL
+winapi.inc	USER	ValidateRgn	VALIDATERGN	128	void _far _pascal	HWND, HRGN
+winapi.inc	USER	RedrawWindow	REDRAWWINDOW	290	BOOL _far _pascal	HWND hwnd, const RECT _far* lprcUpdate, HRGN hrgnUpdate, UINT flags
+winapi.inc	USER	ScrollWindow	SCROLLWINDOW	61	void _far _pascal	HWND, int, int, const RECT _far*, const RECT _far*
+winapi.inc	USER	ScrollDC	SCROLLDC	221	BOOL _far _pascal	HDC, int, int, const RECT _far*, const RECT _far*, HRGN, RECT _far*
+winapi.inc	USER	ScrollWindowEx	SCROLLWINDOWEX	319	int _far _pascal	HWND hwnd, int dx, int dy, const RECT _far* prcScroll, const RECT _far* prcClip, HRGN hrgnUpdate, RECT _far* prcUpdate, UINT flags
+winapi.inc	USER	SetActiveWindow	SETACTIVEWINDOW	59	HWND _far _pascal	HWND
+winapi.inc	USER	GetActiveWindow	GETACTIVEWINDOW	60	HWND _far _pascal	void
+winapi.inc	USER	GetLastActivePopup	GETLASTACTIVEPOPUP	287	HWND _far _pascal	HWND
+winapi.inc	USER	SetFocus	SETFOCUS	22	HWND _far _pascal	HWND
+winapi.inc	USER	GetFocus	GETFOCUS	23	HWND _far _pascal	void
+winapi.inc	USER	GetKeyState	GETKEYSTATE	106	int _far _pascal	int
+winapi.inc	USER	GetAsyncKeyState	GETASYNCKEYSTATE	249	int _far _pascal	int
+winapi.inc	USER	GetKeyboardState	GETKEYBOARDSTATE	222	void _far _pascal	BYTE _far* 
+winapi.inc	USER	SetKeyboardState	SETKEYBOARDSTATE	223	void _far _pascal	BYTE _far* 
+winapi.inc	USER	SetCapture	SETCAPTURE	18	HWND _far _pascal	HWND
+winapi.inc	USER	ReleaseCapture	RELEASECAPTURE	19	void _far _pascal	void
+winapi.inc	USER	GetCapture	GETCAPTURE	236	HWND _far _pascal	void
+winapi.inc	USER	SwapMouseButton	SWAPMOUSEBUTTON	186	BOOL _far _pascal	BOOL
+winapi.inc	USER	GetSysModalWindow	GETSYSMODALWINDOW	189	HWND _far _pascal	void
+winapi.inc	USER	SetSysModalWindow	SETSYSMODALWINDOW	188	HWND _far _pascal	HWND
+winapi.inc	USER	SetTimer	SETTIMER	10	UINT _far _pascal	HWND, UINT, UINT, TIMERPROC
+winapi.inc	USER	KillTimer	KILLTIMER	12	BOOL _far _pascal	HWND, UINT
+winapi.inc	USER	LoadAccelerators	LOADACCELERATORS	177	HACCEL _far _pascal	HINSTANCE, LPCSTR
+winapi.inc	USER	TranslateAccelerator	TRANSLATEACCELERATOR	178	int _far _pascal	HWND, HACCEL, MSG _far*
+winapi.inc	USER	IsMenu	ISMENU	358	BOOL _far _pascal	HMENU
+winapi.inc	USER	CreateMenu	CREATEMENU	151	HMENU _far _pascal	void
+winapi.inc	USER	CreatePopupMenu	CREATEPOPUPMENU	415	HMENU _far _pascal	void
+winapi.inc	USER	LoadMenu	LOADMENU	150	HMENU _far _pascal	HINSTANCE, LPCSTR
+winapi.inc	USER	LoadMenuIndirect	LOADMENUINDIRECT	220	HMENU _far _pascal	const void _far*
+winapi.inc	USER	DestroyMenu	DESTROYMENU	152	BOOL _far _pascal	HMENU
+winapi.inc	USER	GetMenu	GETMENU	157	HMENU _far _pascal	HWND
+winapi.inc	USER	SetMenu	SETMENU	158	BOOL _far _pascal	HWND, HMENU
+winapi.inc	USER	GetSystemMenu	GETSYSTEMMENU	156	HMENU _far _pascal	HWND, BOOL
+winapi.inc	USER	SetSystemMenu	SETSYSTEMMENU	280	BOOL _far _pascal	HWND, HMENU
+winapi.inc	USER	DrawMenuBar	DRAWMENUBAR	160	void _far _pascal	HWND
+winapi.inc	USER	HiliteMenuItem	HILITEMENUITEM	162	BOOL _far _pascal	HWND, HMENU, UINT, UINT
+winapi.inc	USER	InsertMenu	INSERTMENU	410	BOOL _far _pascal	HMENU, UINT, UINT, UINT, LPCSTR
+winapi.inc	USER	AppendMenu	APPENDMENU	411	BOOL _far _pascal	HMENU, UINT, UINT, LPCSTR
+winapi.inc	USER	ModifyMenu	MODIFYMENU	414	BOOL _far _pascal	HMENU, UINT, UINT, UINT, LPCSTR
+winapi.inc	USER	RemoveMenu	REMOVEMENU	412	BOOL _far _pascal	HMENU, UINT, UINT
+winapi.inc	USER	DeleteMenu	DELETEMENU	413	BOOL _far _pascal	HMENU, UINT, UINT
+winapi.inc	USER	ChangeMenu	CHANGEMENU	153	BOOL _far _pascal	HMENU, UINT, LPCSTR, UINT, UINT
+winapi.inc	USER	EnableMenuItem	ENABLEMENUITEM	155	BOOL _far _pascal	HMENU, UINT, UINT
+winapi.inc	USER	CheckMenuItem	CHECKMENUITEM	154	BOOL _far _pascal	HMENU, UINT, UINT
+winapi.inc	USER	GetSubMenu	GETSUBMENU	159	HMENU _far _pascal	HMENU, int
+winapi.inc	USER	GetMenuItemCount	GETMENUITEMCOUNT	263	int _far _pascal	HMENU
+winapi.inc	USER	GetMenuItemID	GETMENUITEMID	264	UINT _far _pascal	HMENU, int
+winapi.inc	USER	GetMenuString	GETMENUSTRING	161	int _far _pascal	HMENU, UINT, LPSTR, int, UINT
+winapi.inc	USER	GetMenuState	GETMENUSTATE	250	UINT _far _pascal	HMENU, UINT, UINT
+winapi.inc	USER	SetMenuItemBitmaps	SETMENUITEMBITMAPS	418	BOOL _far _pascal	HMENU, UINT, UINT, HBITMAP, HBITMAP
+winapi.inc	USER	GetMenuCheckMarkDimensions	GETMENUCHECKMARKDIMENSIONS	417	DWORD _far _pascal	void
+winapi.inc	USER	TrackPopupMenu	TRACKPOPUPMENU	416	BOOL _far _pascal	HMENU, UINT, int, int, int, HWND, const RECT _far*
+winapi.inc	USER	SetScrollPos	SETSCROLLPOS	62	int _far _pascal	HWND, int, int, BOOL
+winapi.inc	USER	GetScrollPos	GETSCROLLPOS	63	int _far _pascal	HWND, int
+winapi.inc	USER	SetScrollRange	SETSCROLLRANGE	64	void _far _pascal	HWND, int, int, int, BOOL
+winapi.inc	USER	GetScrollRange	GETSCROLLRANGE	65	void _far _pascal	HWND, int, int _far*, int _far*
+winapi.inc	USER	ShowScrollBar	SHOWSCROLLBAR	267	void _far _pascal	HWND, int, BOOL
+winapi.inc	USER	EnableScrollBar	ENABLESCROLLBAR	482	BOOL _far _pascal	HWND, int, UINT
+winapi.inc	USER	OpenClipboard	OPENCLIPBOARD	137	BOOL _far _pascal	HWND
+winapi.inc	USER	CloseClipboard	CLOSECLIPBOARD	138	BOOL _far _pascal	void
+winapi.inc	USER	EmptyClipboard	EMPTYCLIPBOARD	139	BOOL _far _pascal	void
+winapi.inc	USER	GetOpenClipboardWindow	GETOPENCLIPBOARDWINDOW	248	HWND _far _pascal	void
+winapi.inc	USER	GetClipboardOwner	GETCLIPBOARDOWNER	140	HWND _far _pascal	void
+winapi.inc	USER	SetClipboardViewer	SETCLIPBOARDVIEWER	147	HWND _far _pascal	HWND
+winapi.inc	USER	GetClipboardViewer	GETCLIPBOARDVIEWER	148	HWND _far _pascal	void
+winapi.inc	USER	SetClipboardData	SETCLIPBOARDDATA	141	HANDLE _far _pascal	UINT, HANDLE
+winapi.inc	USER	GetClipboardData	GETCLIPBOARDDATA	142	HANDLE _far _pascal	UINT
+winapi.inc	USER	IsClipboardFormatAvailable	ISCLIPBOARDFORMATAVAILABLE	193	BOOL _far _pascal	UINT
+winapi.inc	USER	GetPriorityClipboardFormat	GETPRIORITYCLIPBOARDFORMAT	402	int _far _pascal	UINT _far*, int
+winapi.inc	USER	RegisterClipboardFormat	REGISTERCLIPBOARDFORMAT	145	UINT _far _pascal	LPCSTR
+winapi.inc	USER	CountClipboardFormats	COUNTCLIPBOARDFORMATS	143	int _far _pascal	void
+winapi.inc	USER	EnumClipboardFormats	ENUMCLIPBOARDFORMATS	144	UINT _far _pascal	UINT
+winapi.inc	USER	GetClipboardFormatName	GETCLIPBOARDFORMATNAME	146	int _far _pascal	UINT, LPSTR, int
+winapi.inc	USER	ChangeClipboardChain	CHANGECLIPBOARDCHAIN	149	BOOL _far _pascal	HWND, HWND
+winapi.inc	USER	LoadCursor	LOADCURSOR	173	HCURSOR _far _pascal	HINSTANCE, LPCSTR
+winapi.inc	USER	CreateCursor	CREATECURSOR	406	HCURSOR _far _pascal	HINSTANCE, int, int, int, int, const void _far*, const void _far*
+winapi.inc	USER	DestroyCursor	DESTROYCURSOR	458	BOOL _far _pascal	HCURSOR
+winapi.inc	USER	CopyCursor	COPYCURSOR	369	HCURSOR _far _pascal	HINSTANCE, HCURSOR
+winapi.inc	USER	ShowCursor	SHOWCURSOR	71	int _far _pascal	BOOL
+winapi.inc	USER	SetCursorPos	SETCURSORPOS	70	void _far _pascal	int, int
+winapi.inc	USER	GetCursorPos	GETCURSORPOS	17	void _far _pascal	POINT _far*
+winapi.inc	USER	SetCursor	SETCURSOR	69	HCURSOR _far _pascal	HCURSOR
+winapi.inc	USER	GetCursor	GETCURSOR	247	HCURSOR _far _pascal	void
+winapi.inc	USER	ClipCursor	CLIPCURSOR	16	void _far _pascal	const RECT _far*
+winapi.inc	USER	GetClipCursor	GETCLIPCURSOR	309	void _far _pascal	RECT _far*
+winapi.inc	USER	LoadIcon	LOADICON	174	HICON _far _pascal	HINSTANCE, LPCSTR
+winapi.inc	USER	CreateIcon	CREATEICON	407	HICON _far _pascal	HINSTANCE, int, int, BYTE, BYTE, const void _far*, const void _far*
+winapi.inc	USER	DestroyIcon	DESTROYICON	457	BOOL _far _pascal	HICON
+winapi.inc	USER	CopyIcon	COPYICON	368	HICON _far _pascal	HINSTANCE, HICON
+winapi.inc	USER	DrawIcon	DRAWICON	84	BOOL _far _pascal	HDC, int, int, HICON
+winapi.inc	USER	MessageBox	MESSAGEBOX	1	int _far _pascal	HWND, LPCSTR, LPCSTR, UINT
+winapi.inc	USER	MessageBeep	MESSAGEBEEP	104	void _far _pascal	UINT
+winapi.inc	USER	CreateCaret	CREATECARET	163	void _far _pascal	HWND, HBITMAP, int, int
+winapi.inc	USER	DestroyCaret	DESTROYCARET	164	void _far _pascal	void
+winapi.inc	USER	SetCaretPos	SETCARETPOS	165	void _far _pascal	int, int
+winapi.inc	USER	GetCaretPos	GETCARETPOS	183	void _far _pascal	POINT _far*
+winapi.inc	USER	HideCaret	HIDECARET	166	void _far _pascal	HWND
+winapi.inc	USER	ShowCaret	SHOWCARET	167	void _far _pascal	HWND
+winapi.inc	USER	GetCaretBlinkTime	GETCARETBLINKTIME	169	UINT _far _pascal	void
+winapi.inc	USER	SetCaretBlinkTime	SETCARETBLINKTIME	168	void _far _pascal	UINT
+winapi.inc	USER	DefFrameProc	DEFFRAMEPROC	445	LRESULT _far _pascal	HWND, HWND, UINT, WPARAM, LPARAM
+winapi.inc	USER	DefMDIChildProc	DEFMDICHILDPROC	447	LRESULT _far _pascal	HWND, UINT, WPARAM, LPARAM
+winapi.inc	USER	TranslateMDISysAccel	TRANSLATEMDISYSACCEL	451	BOOL _far _pascal	HWND, MSG _far*
+winapi.inc	USER	ArrangeIconicWindows	ARRANGEICONICWINDOWS	170	UINT _far _pascal	HWND
+winapi.inc	USER	IsDialogMessage	ISDIALOGMESSAGE	90	BOOL _far _pascal	HWND, MSG _far*
+winapi.inc	USER	DefDlgProc	DEFDLGPROC	308	LRESULT _far _pascal	HWND, UINT, WPARAM, LPARAM
+winapi.inc	USER	CreateDialog	CREATEDIALOG	89	HWND _far _pascal	HINSTANCE, LPCSTR, HWND, DLGPROC
+winapi.inc	USER	CreateDialogIndirect	CREATEDIALOGINDIRECT	219	HWND _far _pascal	HINSTANCE, const void _far*, HWND, DLGPROC
+winapi.inc	USER	CreateDialogParam	CREATEDIALOGPARAM	241	HWND _far _pascal	HINSTANCE, LPCSTR, HWND, DLGPROC, LPARAM
+winapi.inc	USER	CreateDialogIndirectParam	CREATEDIALOGINDIRECTPARAM	242	HWND _far _pascal	HINSTANCE, const void _far*, HWND, DLGPROC, LPARAM
+winapi.inc	USER	DialogBox	DIALOGBOX	87	int _far _pascal	HINSTANCE, LPCSTR, HWND, DLGPROC
+winapi.inc	USER	DialogBoxIndirect	DIALOGBOXINDIRECT	218	int _far _pascal	HINSTANCE, HGLOBAL, HWND, DLGPROC
+winapi.inc	USER	DialogBoxParam	DIALOGBOXPARAM	239	int _far _pascal	HINSTANCE, LPCSTR, HWND, DLGPROC, LPARAM
+winapi.inc	USER	DialogBoxIndirectParam	DIALOGBOXINDIRECTPARAM	240	int _far _pascal	HINSTANCE, HGLOBAL, HWND, DLGPROC, LPARAM
+winapi.inc	USER	EndDialog	ENDDIALOG	88	void _far _pascal	HWND, int
+winapi.inc	USER	GetDlgCtrlID	GETDLGCTRLID	277	int _far _pascal	HWND
+winapi.inc	USER	GetDlgItem	GETDLGITEM	91	HWND _far _pascal	HWND, int
+winapi.inc	USER	SendDlgItemMessage	SENDDLGITEMMESSAGE	101	LRESULT _far _pascal	HWND, int, UINT, WPARAM, LPARAM
+winapi.inc	USER	SetDlgItemInt	SETDLGITEMINT	94	void _far _pascal	HWND, int, UINT, BOOL
+winapi.inc	USER	GetDlgItemInt	GETDLGITEMINT	95	UINT _far _pascal	HWND, int, BOOL _far* , BOOL
+winapi.inc	USER	SetDlgItemText	SETDLGITEMTEXT	92	void _far _pascal	HWND, int, LPCSTR
+winapi.inc	USER	GetDlgItemText	GETDLGITEMTEXT	93	int _far _pascal	HWND, int, LPSTR, int
+winapi.inc	USER	CheckDlgButton	CHECKDLGBUTTON	97	void _far _pascal	HWND, int, UINT
+winapi.inc	USER	CheckRadioButton	CHECKRADIOBUTTON	96	void _far _pascal	HWND, int, int, int
+winapi.inc	USER	IsDlgButtonChecked	ISDLGBUTTONCHECKED	98	UINT _far _pascal	HWND, int
+winapi.inc	USER	GetNextDlgGroupItem	GETNEXTDLGGROUPITEM	227	HWND _far _pascal	HWND, HWND, BOOL
+winapi.inc	USER	GetNextDlgTabItem	GETNEXTDLGTABITEM	228	HWND _far _pascal	HWND, HWND, BOOL
+winapi.inc	USER	MapDialogRect	MAPDIALOGRECT	103	void _far _pascal	HWND, RECT _far*
+winapi.inc	USER	GetDialogBaseUnits	GETDIALOGBASEUNITS	243	DWORD _far _pascal	void
+winapi.inc	USER	DlgDirList	DLGDIRLIST	100	int _far _pascal	HWND, LPSTR, int, int, UINT
+winapi.inc	USER	DlgDirSelect	DLGDIRSELECT	99	BOOL _far _pascal	HWND, LPSTR, int
+winapi.inc	USER	DlgDirListComboBox	DLGDIRLISTCOMBOBOX	195	int _far _pascal	HWND, LPSTR, int, int, UINT
+winapi.inc	USER	DlgDirSelectComboBox	DLGDIRSELECTCOMBOBOX	194	BOOL _far _pascal	HWND, LPSTR, int
+winapi.inc	USER	DlgDirSelectEx	DLGDIRSELECTEX	422	BOOL _far _pascal	HWND, LPSTR, int, int
+winapi.inc	USER	DlgDirSelectComboBoxEx	DLGDIRSELECTCOMBOBOXEX	423	BOOL _far _pascal	HWND, LPSTR, int, int
+winapi.inc	USER	SetWindowsHook	SETWINDOWSHOOK	121	HOOKPROC _far _pascal	int, HOOKPROC
+winapi.inc	USER	DefHookProc	DEFHOOKPROC	235	LRESULT _far _pascal	int, WPARAM, LPARAM, HOOKPROC _far*
+winapi.inc	USER	UnhookWindowsHook	UNHOOKWINDOWSHOOK	234	BOOL _far _pascal	int, HOOKPROC
+winapi.inc	USER	SetWindowsHookEx	SETWINDOWSHOOKEX	291	HHOOK _far _pascal	int idHook, HOOKPROC lpfn, HINSTANCE hInstance, HTASK hTask
+winapi.inc	USER	UnhookWindowsHookEx	UNHOOKWINDOWSHOOKEX	292	BOOL _far _pascal	HHOOK hHook
+winapi.inc	USER	CallNextHookEx	CALLNEXTHOOKEX	293	LRESULT _far _pascal	HHOOK hHook, int code, WPARAM wParam, LPARAM lParam
+winapi.inc	USER	EnableHardwareInput	ENABLEHARDWAREINPUT	331	BOOL _far _pascal	BOOL
+winapi.inc	USER	QuerySendMessage	QUERYSENDMESSAGE	184	BOOL _far _pascal	HANDLE h1, HANDLE h2, HANDLE h3, LPMSG lpmsg
+winapi.inc	USER	LockInput	LOCKINPUT	226	BOOL _far _pascal	HANDLE h1, HWND hwndInput, BOOL fLock
+winapi.inc	USER	GetSystemDebugState	GETSYSTEMDEBUGSTATE	231	long _far _pascal	void
+winapi.inc	USER	WinHelp	WINHELP	171	BOOL _far _pascal	HWND hwndMain, LPCSTR lpszHelp, UINT usCommand, DWORD ulData
+winapi.inc	SOUND	OpenSound	OPENSOUND	1	int _far _pascal	void
+winapi.inc	SOUND	CloseSound	CLOSESOUND	2	void _far _pascal	void
+winapi.inc	SOUND	StartSound	STARTSOUND	9	int _far _pascal	void
+winapi.inc	SOUND	StopSound	STOPSOUND	10	int _far _pascal	void
+winapi.inc	SOUND	SetVoiceQueueSize	SETVOICEQUEUESIZE	3	int _far _pascal	int, int
+winapi.inc	SOUND	SetVoiceNote	SETVOICENOTE	4	int _far _pascal	int, int, int, int
+winapi.inc	SOUND	SetVoiceAccent	SETVOICEACCENT	5	int _far _pascal	int, int, int, int, int
+winapi.inc	SOUND	SetVoiceEnvelope	SETVOICEENVELOPE	6	int _far _pascal	int, int, int
+winapi.inc	SOUND	SetVoiceSound	SETVOICESOUND	8	int _far _pascal	int, DWORD, int
+winapi.inc	SOUND	SetVoiceThreshold	SETVOICETHRESHOLD	16	int _far _pascal	int, int
+winapi.inc	SOUND	GetThresholdEvent	GETTHRESHOLDEVENT	14	int _far* _far _pascal	void
+winapi.inc	SOUND	GetThresholdStatus	GETTHRESHOLDSTATUS	15	int _far _pascal	void
+winapi.inc	SOUND	SetSoundNoise	SETSOUNDNOISE	7	int _far _pascal	int, int
+winapi.inc	SOUND	WaitSoundState	WAITSOUNDSTATE	11	int _far _pascal	int
+winapi.inc	SOUND	SyncAllVoices	SYNCALLVOICES	12	int _far _pascal	void
+winapi.inc	SOUND	CountVoiceNotes	COUNTVOICENOTES	13	int _far _pascal	int
+winapi.inc	USER	BuildCommDCB	BUILDCOMMDCB	213	int _far _pascal	LPCSTR, DCB _far*
+winapi.inc	USER	OpenComm	OPENCOMM	200	int _far _pascal	LPCSTR, UINT, UINT
+winapi.inc	USER	CloseComm	CLOSECOMM	207	int _far _pascal	int
+winapi.inc	USER	ReadComm	READCOMM	204	int _far _pascal	int, void _far*, int
+winapi.inc	USER	WriteComm	WRITECOMM	205	int _far _pascal	int, const void _far*, int
+winapi.inc	USER	UngetCommChar	UNGETCOMMCHAR	212	int _far _pascal	int, char
+winapi.inc	USER	FlushComm	FLUSHCOMM	215	int _far _pascal	int, int
+winapi.inc	USER	TransmitCommChar	TRANSMITCOMMCHAR	206	int _far _pascal	int, char
+winapi.inc	USER	SetCommState	SETCOMMSTATE	201	int _far _pascal	const DCB _far*
+winapi.inc	USER	GetCommState	GETCOMMSTATE	202	int _far _pascal	int, DCB _far*
+winapi.inc	USER	GetCommError	GETCOMMERROR	203	int _far _pascal	int, COMSTAT _far* 
+winapi.inc	USER	SetCommBreak	SETCOMMBREAK	210	int _far _pascal	int
+winapi.inc	USER	ClearCommBreak	CLEARCOMMBREAK	211	int _far _pascal	int
+winapi.inc	USER	SetCommEventMask	SETCOMMEVENTMASK	208	UINT _far* _far _pascal	int, UINT
+winapi.inc	USER	GetCommEventMask	GETCOMMEVENTMASK	209	UINT _far _pascal	int, int
+winapi.inc	USER	EscapeCommFunction	ESCAPECOMMFUNCTION	214	long _far _pascal	int, int
+winapi.inc	USER	EnableCommNotification	ENABLECOMMNOTIFICATION	245	BOOL _far _pascal	int, HWND, int, int
+winapi.inc	USER	wvsprintf	WVSPRINTF	421	int _far _pascal	LPSTR lpszOut, LPCSTR lpszFmt, const void _far* lpParams
+winapi.inc	USER	wsprintf	_WSPRINTF	420	int _far _cdecl	LPSTR lpszOut, LPCSTR lpszFmt, ...
+winapi.inc	USER	DefDriverProc	DEFDRIVERPROC	255	LRESULT _far _pascal	DWORD dwDriverIdentifier, HDRVR driverID, UINT message, LPARAM lParam1, LPARAM lParam2
+winapi.inc	USER	OpenDriver	OPENDRIVER	252	HDRVR _far _pascal	LPCSTR szDriverName, LPCSTR szSectionName, LPARAM lParam2
+winapi.inc	USER	CloseDriver	CLOSEDRIVER	253	LRESULT _far _pascal	HDRVR hDriver, LPARAM lParam1, LPARAM lParam2
+winapi.inc	USER	SendDriverMessage	SENDDRIVERMESSAGE	251	LRESULT _far _pascal	HDRVR hDriver, UINT message, LPARAM lParam1, LPARAM lParam2
+winapi.inc	USER	GetDriverModuleHandle	GETDRIVERMODULEHANDLE	254	HINSTANCE _far _pascal	HDRVR hDriver
+winapi.inc	USER	GetNextDriver	GETNEXTDRIVER	257	HDRVR _far _pascal	HDRVR, DWORD
+winapi.inc	USER	GetDriverInfo	GETDRIVERINFO	256	BOOL _far _pascal	HDRVR, DRIVERINFOSTRUCT _far*
+winapi.inc	USER	WNetOpenJob	WNETOPENJOB	501	WORD _far _pascal	LPSTR,LPSTR,WORD,LPINT
+winapi.inc	USER	WNetCloseJob	WNETCLOSEJOB	502	WORD _far _pascal	WORD,LPINT,LPSTR
+winapi.inc	USER	WNetWriteJob	WNETWRITEJOB	524	WORD _far _pascal	HANDLE,LPSTR,LPINT
+winapi.inc	USER	WNetAbortJob	WNETABORTJOB	503	WORD _far _pascal	WORD,LPSTR
+winapi.inc	USER	WNetHoldJob	WNETHOLDJOB	504	WORD _far _pascal	LPSTR,WORD
+winapi.inc	USER	WNetReleaseJob	WNETRELEASEJOB	505	WORD _far _pascal	LPSTR,WORD
+winapi.inc	USER	WNetCancelJob	WNETCANCELJOB	506	WORD _far _pascal	LPSTR,WORD
+winapi.inc	USER	WNetSetJobCopies	WNETSETJOBCOPIES	507	WORD _far _pascal	LPSTR,WORD,WORD
+winapi.inc	USER	WNetWatchQueue	WNETWATCHQUEUE	508	WORD _far _pascal	HWND,LPSTR,LPSTR,WORD
+winapi.inc	USER	WNetUnwatchQueue	WNETUNWATCHQUEUE	509	WORD _far _pascal	LPSTR
+winapi.inc	USER	WNetLockQueueData	WNETLOCKQUEUEDATA	510	WORD _far _pascal	LPSTR,LPSTR,LPQUEUESTRUCT _far *
+winapi.inc	USER	WNetUnlockQueueData	WNETUNLOCKQUEUEDATA	511	WORD _far _pascal	LPSTR
+winapi.inc	USER	WNetRestoreConnection	WNETRESTORECONNECTION	523	WORD _far _pascal	HWND,LPSTR
+winapi.inc	USER	WNetGetCaps	WNETGETCAPS	513	WORD _far _pascal	WORD
+winapi.inc	USER	WNetGetUser	WNETGETUSER	516	WORD _far _pascal	LPSTR,LPINT
+winapi.inc	USER	WNetDeviceMode	WNETDEVICEMODE	514	WORD _far _pascal	HWND
+winapi.inc	USER	WNetBrowseDialog	WNETBROWSEDIALOG	515	WORD _far _pascal	HWND,WORD,LPSTR
+winapi.inc	USER	WNetConnectDialog	WNETCONNECTDIALOG	525	WORD _far _pascal	HWND,WORD
+winapi.inc	USER	WNetDisconnectDialog	WNETDISCONNECTDIALOG	526	WORD _far _pascal	HWND,WORD
+winapi.inc	USER	WNetConnectionDialog	WNETCONNECTIONDIALOG	527	WORD _far _pascal	HWND,WORD
+winapi.inc	USER	WNetViewQueueDialog	WNETVIEWQUEUEDIALOG	528	WORD _far _pascal	HWND,LPSTR
+winapi.inc	USER	WNetPropertyDialog	WNETPROPERTYDIALOG	529	WORD _far _pascal	HWND hwndParent, WORD iButton, WORD nPropSel, LPSTR lpszName, WORD nType
+winapi.inc	USER	WNetGetPropertyText	WNETGETPROPERTYTEXT	532	WORD _far _pascal	WORD iButton, WORD nPropSel, LPSTR lpszName, LPSTR lpszButtonName, WORD cbButtonName, WORD nType
+winapi.inc	USER	WNetGetDirectoryType	WNETGETDIRECTORYTYPE	530	WORD _far _pascal	LPSTR,LPINT
+winapi.inc	USER	WNetDirectoryNotify	WNETDIRECTORYNOTIFY	531	WORD _far _pascal	HWND,LPSTR,WORD
+winapi.inc	USER	WNetGetError	WNETGETERROR	519	WORD _far _pascal	LPINT
+winapi.inc	USER	WNetGetErrorText	WNETGETERRORTEXT	520	WORD _far _pascal	WORD,LPSTR,LPINT
+winapi.inc	USER	WNetErrorText	WNETERRORTEXT	499	WORD _far _pascal	WORD,LPSTR,WORD
+commdlg.inc	COMMDLG	GetOpenFileName	GETOPENFILENAME	1	BOOL _far _pascal	OPENFILENAME _far*
+commdlg.inc	COMMDLG	GetSaveFileName	GETSAVEFILENAME	2	BOOL _far _pascal	OPENFILENAME _far*
+commdlg.inc	COMMDLG	GetFileTitle	GETFILETITLE	27	int _far _pascal	LPCSTR, LPSTR, UINT
+commdlg.inc	COMMDLG	ChooseColor	CHOOSECOLOR	5	BOOL _far _pascal	CHOOSECOLOR _far*
+commdlg.inc	COMMDLG	FindText	FINDTEXT	11	HWND _far _pascal	FINDREPLACE _far*
+commdlg.inc	COMMDLG	ReplaceText	REPLACETEXT	12	HWND _far _pascal	FINDREPLACE _far*
+commdlg.inc	COMMDLG	ChooseFont	CHOOSEFONT	15	BOOL _far _pascal	CHOOSEFONT _far*
+commdlg.inc	COMMDLG	PrintDlg	PRINTDLG	20	BOOL _far _pascal	PRINTDLG _far*
+commdlg.inc	COMMDLG	CommDlgExtendedError	COMMDLGEXTENDEDERROR	26	DWORD _far _pascal	void
+shellapi.inc	SHELL	RegOpenKey	REGOPENKEY	1	long _far _pascal	HKEY, LPCSTR, HKEY _far*
+shellapi.inc	SHELL	RegCreateKey	REGCREATEKEY	2	long _far _pascal	HKEY, LPCSTR, HKEY _far*
+shellapi.inc	SHELL	RegCloseKey	REGCLOSEKEY	3	long _far _pascal	HKEY
+shellapi.inc	SHELL	RegDeleteKey	REGDELETEKEY	4	long _far _pascal	HKEY, LPCSTR
+shellapi.inc	SHELL	RegSetValue	REGSETVALUE	5	long _far _pascal	HKEY, LPCSTR, DWORD, LPCSTR, DWORD
+shellapi.inc	SHELL	RegQueryValue	REGQUERYVALUE	6	long _far _pascal	HKEY, LPCSTR, LPSTR, long _far*
+shellapi.inc	SHELL	RegEnumKey	REGENUMKEY	7	long _far _pascal	HKEY, DWORD, LPSTR, DWORD
+shellapi.inc	SHELL	DragQueryFile	DRAGQUERYFILE	11	UINT _far _pascal	HDROP, UINT, LPSTR, UINT
+shellapi.inc	SHELL	DragQueryPoint	DRAGQUERYPOINT	13	BOOL _far _pascal	HDROP, POINT _far*
+shellapi.inc	SHELL	DragFinish	DRAGFINISH	12	void _far _pascal	HDROP
+shellapi.inc	SHELL	DragAcceptFiles	DRAGACCEPTFILES	9	void _far _pascal	HWND, BOOL
+shellapi.inc	SHELL	ExtractIcon	EXTRACTICON	34	HICON _far _pascal	HINSTANCE hInst, LPCSTR lpszExeFileName, UINT nIconIndex
+shellapi.inc	SHELL	ShellExecute	SHELLEXECUTE	20	HINSTANCE _far _pascal	HWND hwnd, LPCSTR lpOperation, LPCSTR lpFile, LPCSTR lpParameters, LPCSTR lpDirectory, int iShowCmd
+shellapi.inc	SHELL	FindExecutable	FINDEXECUTABLE	21	HINSTANCE _far _pascal	LPCSTR lpFile, LPCSTR lpDirectory, LPSTR lpResult
+shellapi.inc	SHELL	ShellAbout	SHELLABOUT	22	int _far _pascal	HWND hWnd, LPCSTR szApp, LPCSTR szOtherStuff, HICON hIcon
+shellapi.inc	SHELL	ExtractAssociatedIcon	EXTRACTASSOCIATEDICON	36	HICON _far _pascal	HANDLE hInst, LPSTR lpIconPath, WORD _far* lpiIcon
+shellapi.inc	SHELL	InternalExtractIcon	INTERNALEXTRACTICON	39	HICON _far _pascal	HANDLE hInst, LPCSTR lpszExeFileName, WORD nIconIndex, WORD nIcons
+shellapi.inc	SHELL	DoEnvironmentSubst	DOENVIRONMENTSUBST	37	DWORD _far _pascal	LPSTR szString, WORD cbString
+shellapi.inc	SHELL	RegisterShellHook	REGISTERSHELLHOOK	102	BOOL _far _pascal	HWND, BOOL
+ddeml.inc	DDEML	DdeInitialize	DDEINITIALIZE	2	UINT _far _pascal	DWORD _far* pidInst, PFNCALLBACK pfnCallback, DWORD afCmd, DWORD ulRes
+ddeml.inc	DDEML	DdeUninitialize	DDEUNINITIALIZE	3	BOOL _far _pascal	DWORD idInst
+ddeml.inc	DDEML	DdeConnectList	DDECONNECTLIST	4	HCONVLIST _far _pascal	DWORD idInst, HSZ hszService, HSZ hszTopic, HCONVLIST hConvList, CONVCONTEXT _far* pCC
+ddeml.inc	DDEML	DdeQueryNextServer	DDEQUERYNEXTSERVER	5	HCONV _far _pascal	HCONVLIST hConvList, HCONV hConvPrev
+ddeml.inc	DDEML	DdeDisconnectList	DDEDISCONNECTLIST	6	BOOL _far _pascal	HCONVLIST hConvList
+ddeml.inc	DDEML	DdeConnect	DDECONNECT	7	HCONV _far _pascal	DWORD idInst, HSZ hszService, HSZ hszTopic, CONVCONTEXT _far* pCC
+ddeml.inc	DDEML	DdeDisconnect	DDEDISCONNECT	8	BOOL _far _pascal	HCONV hConv
+ddeml.inc	DDEML	DdeReconnect	DDERECONNECT	37	HCONV _far _pascal	HCONV hConv
+ddeml.inc	DDEML	DdeQueryConvInfo	DDEQUERYCONVINFO	9	UINT _far _pascal	HCONV hConv, DWORD idTransaction, CONVINFO _far* pConvInfo
+ddeml.inc	DDEML	DdeSetUserHandle	DDESETUSERHANDLE	10	BOOL _far _pascal	HCONV hConv, DWORD id, DWORD hUser
+ddeml.inc	DDEML	DdeAbandonTransaction	DDEABANDONTRANSACTION	12	BOOL _far _pascal	DWORD idInst, HCONV hConv, DWORD idTransaction
+ddeml.inc	DDEML	DdePostAdvise	DDEPOSTADVISE	13	BOOL _far _pascal	DWORD idInst, HSZ hszTopic, HSZ hszItem
+ddeml.inc	DDEML	DdeEnableCallback	DDEENABLECALLBACK	26	BOOL _far _pascal	DWORD idInst, HCONV hConv, UINT wCmd
+ddeml.inc	DDEML	DdeNameService	DDENAMESERVICE	27	HDDEDATA _far _pascal	DWORD idInst, HSZ hsz1, HSZ hsz2, UINT afCmd
+ddeml.inc	DDEML	DdeClientTransaction	DDECLIENTTRANSACTION	11	HDDEDATA _far _pascal	void _far* pData, DWORD cbData, HCONV hConv, HSZ hszItem, UINT wFmt, UINT wType, DWORD dwTimeout, DWORD _far* pdwResult
+ddeml.inc	DDEML	DdeCreateDataHandle	DDECREATEDATAHANDLE	14	HDDEDATA _far _pascal	DWORD idInst, void _far* pSrc, DWORD cb, DWORD cbOff, HSZ hszItem, UINT wFmt, UINT afCmd
+ddeml.inc	DDEML	DdeAddData	DDEADDDATA	15	HDDEDATA _far _pascal	HDDEDATA hData, void _far* pSrc, DWORD cb, DWORD cbOff
+ddeml.inc	DDEML	DdeGetData	DDEGETDATA	16	DWORD _far _pascal	HDDEDATA hData, void _far* pDst, DWORD cbMax, DWORD cbOff
+ddeml.inc	DDEML	DdeAccessData	DDEACCESSDATA	17	BYTE _far* _far _pascal	HDDEDATA hData, DWORD _far* pcbDataSize
+ddeml.inc	DDEML	DdeUnaccessData	DDEUNACCESSDATA	18	BOOL _far _pascal	HDDEDATA hData
+ddeml.inc	DDEML	DdeFreeDataHandle	DDEFREEDATAHANDLE	19	BOOL _far _pascal	HDDEDATA hData
+ddeml.inc	DDEML	DdeGetLastError	DDEGETLASTERROR	20	UINT _far _pascal	DWORD idInst
+ddeml.inc	DDEML	DdeCreateStringHandle	DDECREATESTRINGHANDLE	21	HSZ _far _pascal	DWORD idInst, LPCSTR psz, int iCodePage
+ddeml.inc	DDEML	DdeQueryString	DDEQUERYSTRING	23	DWORD _far _pascal	DWORD idInst, HSZ hsz, LPSTR psz, DWORD cchMax, int iCodePage
+ddeml.inc	DDEML	DdeFreeStringHandle	DDEFREESTRINGHANDLE	22	BOOL _far _pascal	DWORD idInst, HSZ hsz
+ddeml.inc	DDEML	DdeKeepStringHandle	DDEKEEPSTRINGHANDLE	24	BOOL _far _pascal	DWORD idInst, HSZ hsz
+ddeml.inc	DDEML	DdeCmpStringHandles	DDECMPSTRINGHANDLES	36	int _far _pascal	HSZ hsz1, HSZ hsz2
+ver.inc	VER	VerFindFile	VERFINDFILE	8	UINT _far _pascal	UINT uFlags, LPCSTR szFileName, LPCSTR szWinDir, LPCSTR szAppDir, LPSTR szCurDir, UINT _far* lpuCurDirLen, LPSTR szDestDir, UINT _far* lpuDestDirLen
+ver.inc	VER	VerInstallFile	VERINSTALLFILE	9	DWORD _far _pascal	UINT uFlags, LPCSTR szSrcFileName, LPCSTR szDestFileName, LPCSTR szSrcDir, LPCSTR szDestDir, LPCSTR szCurDir, LPSTR szTmpFile, UINT _far* lpuTmpFileLen
+ver.inc	VER	GetFileVersionInfoSize	GETFILEVERSIONINFOSIZE	6	DWORD _far _pascal	 LPCSTR lpstrFilename, DWORD _far *lpdwHandle
+ver.inc	VER	GetFileVersionInfo	GETFILEVERSIONINFO	7	BOOL _far _pascal	 LPCSTR lpstrFilename, DWORD dwHandle, DWORD dwLen, void _far* lpData
+ver.inc	VER	GetFileResourceSize	GETFILERESOURCESIZE	2	DWORD _far _pascal	 LPCSTR lpstrFilename, LPCSTR lpstrResType, LPCSTR lpstrResID, DWORD _far *lpdwFileOffset
+ver.inc	VER	GetFileResource	GETFILERESOURCE	3	BOOL _far _pascal	 LPCSTR lpstrFilename, LPCSTR lpstrResType, LPCSTR lpstrResID, DWORD dwFileOffset, DWORD dwResLen, void _far* lpData
+ver.inc	VER	VerLanguageName	VERLANGUAGENAME	10	UINT _far _pascal	UINT wLang, LPSTR szLang, UINT nSize
+ver.inc	VER	VerQueryValue	VERQUERYVALUE	11	BOOL _far _pascal	const void _far* pBlock, LPCSTR lpSubBlock, void _far* _far* lplpBuffer, UINT _far* lpuLen
+ver.inc	LZEXPAND	LZStart	LZSTART	7	int _far _pascal	void
+ver.inc	LZEXPAND	LZDone	LZDONE	9	void _far _pascal	void
+ver.inc	LZEXPAND	CopyLZFile	COPYLZFILE	8	long _far _pascal	HFILE, HFILE
+ver.inc	LZEXPAND	LZCopy	LZCOPY	1	long _far _pascal	HFILE, HFILE
+ver.inc	LZEXPAND	LZInit	LZINIT	3	HFILE _far _pascal	HFILE
+ver.inc	LZEXPAND	GetExpandedName	GETEXPANDEDNAME	10	int _far _pascal	LPCSTR, LPSTR
+ver.inc	LZEXPAND	LZOpenFile	LZOPENFILE	2	HFILE _far _pascal	LPCSTR, OFSTRUCT _far*, UINT
+ver.inc	LZEXPAND	LZSeek	LZSEEK	4	long _far _pascal	HFILE, long, int
+ver.inc	LZEXPAND	LZRead	LZREAD	5	int _far _pascal	HFILE, void _far*, int
+ver.inc	LZEXPAND	LZClose	LZCLOSE	6	void _far _pascal	HFILE
+toolhelp.inc	TOOLHELP	GlobalInfo	GLOBALINFO	53	BOOL _far _pascal	GLOBALINFO _far* lpGlobalInfo
+toolhelp.inc	TOOLHELP	GlobalFirst	GLOBALFIRST	51	BOOL _far _pascal	GLOBALENTRY _far* lpGlobal, WORD wFlags
+toolhelp.inc	TOOLHELP	GlobalNext	GLOBALNEXT	52	BOOL _far _pascal	GLOBALENTRY _far* lpGlobal, WORD wFlags
+toolhelp.inc	TOOLHELP	GlobalEntryHandle	GLOBALENTRYHANDLE	54	BOOL _far _pascal	GLOBALENTRY _far* lpGlobal, HGLOBAL hItem
+toolhelp.inc	TOOLHELP	GlobalEntryModule	GLOBALENTRYMODULE	55	BOOL _far _pascal	GLOBALENTRY _far* lpGlobal, HMODULE hModule, WORD wSeg
+toolhelp.inc	TOOLHELP	GlobalHandleToSel	GLOBALHANDLETOSEL	50	WORD _far _pascal	HGLOBAL hMem
+toolhelp.inc	TOOLHELP	LocalInfo	LOCALINFO	56	BOOL _far _pascal	LOCALINFO _far* lpLocal, HGLOBAL hHeap
+toolhelp.inc	TOOLHELP	LocalFirst	LOCALFIRST	57	BOOL _far _pascal	LOCALENTRY _far* lpLocal, HGLOBAL hHeap
+toolhelp.inc	TOOLHELP	LocalNext	LOCALNEXT	58	BOOL _far _pascal	LOCALENTRY _far* lpLocal
+toolhelp.inc	TOOLHELP	StackTraceFirst	STACKTRACEFIRST	66	BOOL _far _pascal	STACKTRACEENTRY _far* lpStackTrace, HTASK hTask
+toolhelp.inc	TOOLHELP	StackTraceCSIPFirst	STACKTRACECSIPFIRST	67	BOOL _far _pascal	STACKTRACEENTRY _far* lpStackTrace, WORD wSS, WORD wCS, WORD wIP, WORD wBP
+toolhelp.inc	TOOLHELP	StackTraceNext	STACKTRACENEXT	68	BOOL _far _pascal	STACKTRACEENTRY _far* lpStackTrace
+toolhelp.inc	TOOLHELP	ModuleFirst	MODULEFIRST	59	BOOL _far _pascal	MODULEENTRY _far* lpModule
+toolhelp.inc	TOOLHELP	ModuleNext	MODULENEXT	60	BOOL _far _pascal	MODULEENTRY _far* lpModule
+toolhelp.inc	TOOLHELP	ModuleFindName	MODULEFINDNAME	61	HMODULE _far _pascal	MODULEENTRY _far* lpModule, LPCSTR lpstrName
+toolhelp.inc	TOOLHELP	ModuleFindHandle	MODULEFINDHANDLE	62	HMODULE _far _pascal	MODULEENTRY _far* lpModule, HMODULE hModule
+toolhelp.inc	TOOLHELP	TaskFirst	TASKFIRST	63	BOOL _far _pascal	TASKENTRY _far* lpTask
+toolhelp.inc	TOOLHELP	TaskNext	TASKNEXT	64	BOOL _far _pascal	TASKENTRY _far* lpTask
+toolhelp.inc	TOOLHELP	TaskFindHandle	TASKFINDHANDLE	65	BOOL _far _pascal	TASKENTRY _far* lpTask, HTASK hTask
+toolhelp.inc	TOOLHELP	TaskSetCSIP	TASKSETCSIP	81	DWORD _far _pascal	HTASK hTask, WORD wCS, WORD wIP
+toolhelp.inc	TOOLHELP	TaskGetCSIP	TASKGETCSIP	82	DWORD _far _pascal	HTASK hTask
+toolhelp.inc	TOOLHELP	TaskSwitch	TASKSWITCH	83	BOOL _far _pascal	HTASK hTask, DWORD dwNewCSIP
+toolhelp.inc	TOOLHELP	ClassFirst	CLASSFIRST	69	BOOL _far _pascal	CLASSENTRY _far* lpClass
+toolhelp.inc	TOOLHELP	ClassNext	CLASSNEXT	70	BOOL _far _pascal	CLASSENTRY _far* lpClass
+toolhelp.inc	TOOLHELP	MemManInfo	MEMMANINFO	72	BOOL _far _pascal	MEMMANINFO _far* lpEnhMode
+toolhelp.inc	TOOLHELP	SystemHeapInfo	SYSTEMHEAPINFO	71	BOOL _far _pascal	SYSHEAPINFO _far* lpSysHeap
+toolhelp.inc	TOOLHELP	InterruptRegister	INTERRUPTREGISTER	75	BOOL _far _pascal	HTASK hTask, FARPROC lpfnIntCallback
+toolhelp.inc	TOOLHELP	InterruptUnRegister	INTERRUPTUNREGISTER	76	BOOL _far _pascal	HTASK hTask
+toolhelp.inc	TOOLHELP	NotifyRegister	NOTIFYREGISTER	73	BOOL _far _pascal	HTASK hTask, LPFNNOTIFYCALLBACK lpfn, WORD wFlags
+toolhelp.inc	TOOLHELP	NotifyUnRegister	NOTIFYUNREGISTER	74	BOOL _far _pascal	HTASK hTask
+toolhelp.inc	TOOLHELP	TerminateApp	TERMINATEAPP	77	void _far _pascal	HTASK hTask, WORD wFlags
+toolhelp.inc	TOOLHELP	MemoryRead	MEMORYREAD	78	DWORD _far _pascal	WORD wSel, DWORD dwOffset, void _far* lpBuffer, DWORD dwcb
+toolhelp.inc	TOOLHELP	MemoryWrite	MEMORYWRITE	79	DWORD _far _pascal	WORD wSel, DWORD dwOffset, void _far* lpBuffer, DWORD dwcb
+toolhelp.inc	TOOLHELP	TimerCount	TIMERCOUNT	80	BOOL _far _pascal	TIMERINFO _far* lpTimer
+mmsystem.inc	MMSYSTEM	mmsystemGetVersion	MMSYSTEMGETVERSION	5	WORD _far _pascal	void
+mmsystem.inc	MMSYSTEM	OutputDebugStr	OUTPUTDEBUGSTR	30	void _far _pascal	LPCSTR
+mmsystem.inc	MMSYSTEM	sndPlaySound	SNDPLAYSOUND	2	BOOL _far _pascal	LPCSTR lpszSoundName, UINT uFlags
+mmsystem.inc	MMSYSTEM	waveOutGetNumDevs	WAVEOUTGETNUMDEVS	401	UINT _far _pascal	void
+mmsystem.inc	MMSYSTEM	waveOutGetDevCaps	WAVEOUTGETDEVCAPS	402	UINT _far _pascal	UINT uDeviceID, WAVEOUTCAPS _far* lpCaps, UINT uSize
+mmsystem.inc	MMSYSTEM	waveOutGetVolume	WAVEOUTGETVOLUME	415	UINT _far _pascal	UINT uDeviceID, DWORD _far* lpdwVolume
+mmsystem.inc	MMSYSTEM	waveOutSetVolume	WAVEOUTSETVOLUME	416	UINT _far _pascal	UINT uDeviceID, DWORD dwVolume
+mmsystem.inc	MMSYSTEM	waveOutGetErrorText	WAVEOUTGETERRORTEXT	403	UINT _far _pascal	UINT uError, LPSTR lpText, UINT uSize
+mmsystem.inc	MMSYSTEM	waveOutOpen	WAVEOUTOPEN	404	UINT _far _pascal	HWAVEOUT _far* lphWaveOut, UINT uDeviceID, const WAVEFORMAT _far* lpFormat, DWORD dwCallback, DWORD dwInstance, DWORD dwFlags
+mmsystem.inc	MMSYSTEM	waveOutClose	WAVEOUTCLOSE	405	UINT _far _pascal	HWAVEOUT hWaveOut
+mmsystem.inc	MMSYSTEM	waveOutPrepareHeader	WAVEOUTPREPAREHEADER	406	UINT _far _pascal	HWAVEOUT hWaveOut, WAVEHDR _far* lpWaveOutHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	waveOutUnprepareHeader	WAVEOUTUNPREPAREHEADER	407	UINT _far _pascal	HWAVEOUT hWaveOut, WAVEHDR _far* lpWaveOutHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	waveOutWrite	WAVEOUTWRITE	408	UINT _far _pascal	HWAVEOUT hWaveOut, WAVEHDR _far* lpWaveOutHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	waveOutPause	WAVEOUTPAUSE	409	UINT _far _pascal	HWAVEOUT hWaveOut
+mmsystem.inc	MMSYSTEM	waveOutRestart	WAVEOUTRESTART	410	UINT _far _pascal	HWAVEOUT hWaveOut
+mmsystem.inc	MMSYSTEM	waveOutReset	WAVEOUTRESET	411	UINT _far _pascal	HWAVEOUT hWaveOut
+mmsystem.inc	MMSYSTEM	waveOutBreakLoop	WAVEOUTBREAKLOOP	419	UINT _far _pascal	HWAVEOUT hWaveOut
+mmsystem.inc	MMSYSTEM	waveOutGetPosition	WAVEOUTGETPOSITION	412	UINT _far _pascal	HWAVEOUT hWaveOut, MMTIME _far* lpInfo, UINT uSize
+mmsystem.inc	MMSYSTEM	waveOutGetPitch	WAVEOUTGETPITCH	413	UINT _far _pascal	HWAVEOUT hWaveOut, DWORD _far* lpdwPitch
+mmsystem.inc	MMSYSTEM	waveOutSetPitch	WAVEOUTSETPITCH	414	UINT _far _pascal	HWAVEOUT hWaveOut, DWORD dwPitch
+mmsystem.inc	MMSYSTEM	waveOutGetPlaybackRate	WAVEOUTGETPLAYBACKRATE	417	UINT _far _pascal	HWAVEOUT hWaveOut, DWORD _far* lpdwRate
+mmsystem.inc	MMSYSTEM	waveOutSetPlaybackRate	WAVEOUTSETPLAYBACKRATE	418	UINT _far _pascal	HWAVEOUT hWaveOut, DWORD dwRate
+mmsystem.inc	MMSYSTEM	waveOutGetID	WAVEOUTGETID	420	UINT _far _pascal	HWAVEOUT hWaveOut, UINT _far* lpuDeviceID
+mmsystem.inc	MMSYSTEM	waveOutMessage	WAVEOUTMESSAGE	421	DWORD _far _pascal	HWAVEOUT hWaveOut, UINT uMessage, DWORD dw1, DWORD dw2
+mmsystem.inc	MMSYSTEM	waveInGetNumDevs	WAVEINGETNUMDEVS	501	UINT _far _pascal	void
+mmsystem.inc	MMSYSTEM	waveInGetDevCaps	WAVEINGETDEVCAPS	502	UINT _far _pascal	UINT uDeviceID, WAVEINCAPS _far* lpCaps, UINT uSize
+mmsystem.inc	MMSYSTEM	waveInGetErrorText	WAVEINGETERRORTEXT	503	UINT _far _pascal	UINT uError, LPSTR lpText, UINT uSize
+mmsystem.inc	MMSYSTEM	waveInOpen	WAVEINOPEN	504	UINT _far _pascal	HWAVEIN _far* lphWaveIn, UINT uDeviceID, const WAVEFORMAT _far* lpFormat, DWORD dwCallback, DWORD dwInstance, DWORD dwFlags
+mmsystem.inc	MMSYSTEM	waveInClose	WAVEINCLOSE	505	UINT _far _pascal	HWAVEIN hWaveIn
+mmsystem.inc	MMSYSTEM	waveInPrepareHeader	WAVEINPREPAREHEADER	506	UINT _far _pascal	HWAVEIN hWaveIn, WAVEHDR _far* lpWaveInHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	waveInUnprepareHeader	WAVEINUNPREPAREHEADER	507	UINT _far _pascal	HWAVEIN hWaveIn, WAVEHDR _far* lpWaveInHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	waveInAddBuffer	WAVEINADDBUFFER	508	UINT _far _pascal	HWAVEIN hWaveIn, WAVEHDR _far* lpWaveInHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	waveInStart	WAVEINSTART	509	UINT _far _pascal	HWAVEIN hWaveIn
+mmsystem.inc	MMSYSTEM	waveInStop	WAVEINSTOP	510	UINT _far _pascal	HWAVEIN hWaveIn
+mmsystem.inc	MMSYSTEM	waveInReset	WAVEINRESET	511	UINT _far _pascal	HWAVEIN hWaveIn
+mmsystem.inc	MMSYSTEM	waveInGetPosition	WAVEINGETPOSITION	512	UINT _far _pascal	HWAVEIN hWaveIn, MMTIME _far* lpInfo, UINT uSize
+mmsystem.inc	MMSYSTEM	waveInGetID	WAVEINGETID	513	UINT _far _pascal	HWAVEIN hWaveIn, UINT _far* lpuDeviceID
+mmsystem.inc	MMSYSTEM	waveInMessage	WAVEINMESSAGE	514	DWORD _far _pascal	HWAVEIN hWaveIn, UINT uMessage, DWORD dw1, DWORD dw2
+mmsystem.inc	MMSYSTEM	midiOutGetNumDevs	MIDIOUTGETNUMDEVS	201	UINT _far _pascal	void
+mmsystem.inc	MMSYSTEM	midiOutGetDevCaps	MIDIOUTGETDEVCAPS	202	UINT _far _pascal	UINT uDeviceID, MIDIOUTCAPS _far* lpCaps, UINT uSize
+mmsystem.inc	MMSYSTEM	midiOutGetVolume	MIDIOUTGETVOLUME	211	UINT _far _pascal	UINT uDeviceID, DWORD _far* lpdwVolume
+mmsystem.inc	MMSYSTEM	midiOutSetVolume	MIDIOUTSETVOLUME	212	UINT _far _pascal	UINT uDeviceID, DWORD dwVolume
+mmsystem.inc	MMSYSTEM	midiOutGetErrorText	MIDIOUTGETERRORTEXT	203	UINT _far _pascal	UINT uError, LPSTR lpText, UINT uSize
+mmsystem.inc	MMSYSTEM	midiOutOpen	MIDIOUTOPEN	204	UINT _far _pascal	HMIDIOUT _far* lphMidiOut, UINT uDeviceID, DWORD dwCallback, DWORD dwInstance, DWORD dwFlags
+mmsystem.inc	MMSYSTEM	midiOutClose	MIDIOUTCLOSE	205	UINT _far _pascal	HMIDIOUT hMidiOut
+mmsystem.inc	MMSYSTEM	midiOutPrepareHeader	MIDIOUTPREPAREHEADER	206	UINT _far _pascal	HMIDIOUT hMidiOut, MIDIHDR _far* lpMidiOutHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	midiOutUnprepareHeader	MIDIOUTUNPREPAREHEADER	207	UINT _far _pascal	HMIDIOUT hMidiOut, MIDIHDR _far* lpMidiOutHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	midiOutShortMsg	MIDIOUTSHORTMSG	208	UINT _far _pascal	HMIDIOUT hMidiOut, DWORD dwMsg
+mmsystem.inc	MMSYSTEM	midiOutLongMsg	MIDIOUTLONGMSG	209	UINT _far _pascal	HMIDIOUT hMidiOut, MIDIHDR _far* lpMidiOutHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	midiOutReset	MIDIOUTRESET	210	UINT _far _pascal	HMIDIOUT hMidiOut
+mmsystem.inc	MMSYSTEM	midiOutCachePatches	MIDIOUTCACHEPATCHES	213	UINT _far _pascal	HMIDIOUT hMidiOut, UINT uBank, WORD _far* lpwPatchArray, UINT uFlags
+mmsystem.inc	MMSYSTEM	midiOutCacheDrumPatches	MIDIOUTCACHEDRUMPATCHES	214	UINT _far _pascal	HMIDIOUT hMidiOut, UINT uPatch, WORD _far* lpwKeyArray, UINT uFlags
+mmsystem.inc	MMSYSTEM	midiOutGetID	MIDIOUTGETID	215	UINT _far _pascal	HMIDIOUT hMidiOut, UINT _far* lpuDeviceID
+mmsystem.inc	MMSYSTEM	midiOutMessage	MIDIOUTMESSAGE	216	DWORD _far _pascal	HMIDIOUT hMidiOut, UINT uMessage, DWORD dw1, DWORD dw2
+mmsystem.inc	MMSYSTEM	midiInGetNumDevs	MIDIINGETNUMDEVS	301	UINT _far _pascal	void
+mmsystem.inc	MMSYSTEM	midiInGetDevCaps	MIDIINGETDEVCAPS	302	UINT _far _pascal	UINT uDeviceID, LPMIDIINCAPS lpCaps, UINT uSize
+mmsystem.inc	MMSYSTEM	midiInGetErrorText	MIDIINGETERRORTEXT	303	UINT _far _pascal	UINT uError, LPSTR lpText, UINT uSize
+mmsystem.inc	MMSYSTEM	midiInOpen	MIDIINOPEN	304	UINT _far _pascal	HMIDIIN _far* lphMidiIn, UINT uDeviceID, DWORD dwCallback, DWORD dwInstance, DWORD dwFlags
+mmsystem.inc	MMSYSTEM	midiInClose	MIDIINCLOSE	305	UINT _far _pascal	HMIDIIN hMidiIn
+mmsystem.inc	MMSYSTEM	midiInPrepareHeader	MIDIINPREPAREHEADER	306	UINT _far _pascal	HMIDIIN hMidiIn, MIDIHDR _far* lpMidiInHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	midiInUnprepareHeader	MIDIINUNPREPAREHEADER	307	UINT _far _pascal	HMIDIIN hMidiIn, MIDIHDR _far* lpMidiInHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	midiInAddBuffer	MIDIINADDBUFFER	308	UINT _far _pascal	HMIDIIN hMidiIn, MIDIHDR _far* lpMidiInHdr, UINT uSize
+mmsystem.inc	MMSYSTEM	midiInStart	MIDIINSTART	309	UINT _far _pascal	HMIDIIN hMidiIn
+mmsystem.inc	MMSYSTEM	midiInStop	MIDIINSTOP	310	UINT _far _pascal	HMIDIIN hMidiIn
+mmsystem.inc	MMSYSTEM	midiInReset	MIDIINRESET	311	UINT _far _pascal	HMIDIIN hMidiIn
+mmsystem.inc	MMSYSTEM	midiInGetID	MIDIINGETID	312	UINT _far _pascal	HMIDIIN hMidiIn, UINT _far* lpuDeviceID
+mmsystem.inc	MMSYSTEM	midiInMessage	MIDIINMESSAGE	313	DWORD _far _pascal	HMIDIIN hMidiIn, UINT uMessage, DWORD dw1, DWORD dw2
+mmsystem.inc	MMSYSTEM	auxGetNumDevs	AUXGETNUMDEVS	350	UINT _far _pascal	void
+mmsystem.inc	MMSYSTEM	auxGetDevCaps	AUXGETDEVCAPS	351	UINT _far _pascal	UINT uDeviceID, AUXCAPS _far* lpCaps, UINT uSize
+mmsystem.inc	MMSYSTEM	auxSetVolume	AUXSETVOLUME	353	UINT _far _pascal	UINT uDeviceID, DWORD dwVolume
+mmsystem.inc	MMSYSTEM	auxGetVolume	AUXGETVOLUME	352	UINT _far _pascal	UINT uDeviceID, DWORD _far* lpdwVolume
+mmsystem.inc	MMSYSTEM	auxOutMessage	AUXOUTMESSAGE	354	DWORD _far _pascal	UINT uDeviceID, UINT uMessage, DWORD dw1, DWORD dw2
+mmsystem.inc	MMSYSTEM	timeGetSystemTime	TIMEGETSYSTEMTIME	601	UINT _far _pascal	MMTIME _far* lpTime, UINT uSize
+mmsystem.inc	MMSYSTEM	timeGetTime	TIMEGETTIME	607	DWORD _far _pascal	void
+mmsystem.inc	MMSYSTEM	timeSetEvent	TIMESETEVENT	602	UINT _far _pascal	UINT uDelay, UINT uResolution, LPTIMECALLBACK lpFunction, DWORD dwUser, UINT uFlags
+mmsystem.inc	MMSYSTEM	timeKillEvent	TIMEKILLEVENT	603	UINT _far _pascal	UINT uTimerID
+mmsystem.inc	MMSYSTEM	timeGetDevCaps	TIMEGETDEVCAPS	604	UINT _far _pascal	TIMECAPS _far* lpTimeCaps, UINT uSize
+mmsystem.inc	MMSYSTEM	timeBeginPeriod	TIMEBEGINPERIOD	605	UINT _far _pascal	UINT uPeriod
+mmsystem.inc	MMSYSTEM	timeEndPeriod	TIMEENDPERIOD	606	UINT _far _pascal	UINT uPeriod
+mmsystem.inc	MMSYSTEM	joyGetDevCaps	JOYGETDEVCAPS	102	UINT _far _pascal	UINT uJoyID, JOYCAPS _far* lpCaps, UINT uSize
+mmsystem.inc	MMSYSTEM	joyGetNumDevs	JOYGETNUMDEVS	101	UINT _far _pascal	void
+mmsystem.inc	MMSYSTEM	joyGetPos	JOYGETPOS	103	UINT _far _pascal	UINT uJoyID, JOYINFO _far* lpInfo
+mmsystem.inc	MMSYSTEM	joyGetThreshold	JOYGETTHRESHOLD	104	UINT _far _pascal	UINT uJoyID, UINT _far* lpuThreshold
+mmsystem.inc	MMSYSTEM	joyReleaseCapture	JOYRELEASECAPTURE	105	UINT _far _pascal	UINT uJoyID
+mmsystem.inc	MMSYSTEM	joySetCapture	JOYSETCAPTURE	106	UINT _far _pascal	HWND hwnd, UINT uJoyID, UINT uPeriod, BOOL bChanged
+mmsystem.inc	MMSYSTEM	joySetThreshold	JOYSETTHRESHOLD	107	UINT _far _pascal	UINT uJoyID, UINT uThreshold
+mmsystem.inc	MMSYSTEM	mmioStringToFOURCC	MMIOSTRINGTOFOURCC	1220	FOURCC _far _pascal	LPCSTR sz, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioInstallIOProc	MMIOINSTALLIOPROC	1221	LPMMIOPROC _far _pascal	FOURCC fccIOProc, LPMMIOPROC pIOProc, DWORD dwFlags
+mmsystem.inc	MMSYSTEM	mmioOpen	MMIOOPEN	1210	HMMIO _far _pascal	LPSTR szFileName, MMIOINFO _far* lpmmioinfo, DWORD dwOpenFlags
+mmsystem.inc	MMSYSTEM	mmioRename	MMIORENAME	1226	UINT _far _pascal	LPCSTR szFileName, LPCSTR szNewFileName, MMIOINFO _far* lpmmioinfo, DWORD dwRenameFlags
+mmsystem.inc	MMSYSTEM	mmioClose	MMIOCLOSE	1211	UINT _far _pascal	HMMIO hmmio, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioRead	MMIOREAD	1212	long _far _pascal	HMMIO hmmio, HPSTR pch, long cch
+mmsystem.inc	MMSYSTEM	mmioWrite	MMIOWRITE	1213	long _far _pascal	HMMIO hmmio, const char _huge* pch, long cch
+mmsystem.inc	MMSYSTEM	mmioSeek	MMIOSEEK	1214	long _far _pascal	HMMIO hmmio, long lOffset, int iOrigin
+mmsystem.inc	MMSYSTEM	mmioGetInfo	MMIOGETINFO	1215	UINT _far _pascal	HMMIO hmmio, MMIOINFO _far* lpmmioinfo, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioSetInfo	MMIOSETINFO	1216	UINT _far _pascal	HMMIO hmmio, const MMIOINFO _far* lpmmioinfo, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioSetBuffer	MMIOSETBUFFER	1217	UINT _far _pascal	HMMIO hmmio, LPSTR pchBuffer, long cchBuffer, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioFlush	MMIOFLUSH	1218	UINT _far _pascal	HMMIO hmmio, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioAdvance	MMIOADVANCE	1219	UINT _far _pascal	HMMIO hmmio, MMIOINFO _far* lpmmioinfo, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioSendMessage	MMIOSENDMESSAGE	1222	LRESULT _far _pascal	HMMIO hmmio, UINT uMessage, LPARAM lParam1, LPARAM lParam2
+mmsystem.inc	MMSYSTEM	mmioDescend	MMIODESCEND	1223	UINT _far _pascal	HMMIO hmmio, MMCKINFO _far* lpck, const MMCKINFO _far* lpckParent, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioAscend	MMIOASCEND	1224	UINT _far _pascal	HMMIO hmmio, MMCKINFO _far* lpck, UINT uFlags
+mmsystem.inc	MMSYSTEM	mmioCreateChunk	MMIOCREATECHUNK	1225	UINT _far _pascal	HMMIO hmmio, MMCKINFO _far* lpck, UINT uFlags
+mmsystem.inc	MMSYSTEM	mciSendCommand	MCISENDCOMMAND	701	DWORD _far _pascal	UINT uDeviceID, UINT uMessage, DWORD dwParam1, DWORD dwParam2
+mmsystem.inc	MMSYSTEM	mciSendString	MCISENDSTRING	702	DWORD _far _pascal	LPCSTR lpstrCommand, LPSTR lpstrReturnString, UINT uReturnLength, HWND hwndCallback
+mmsystem.inc	MMSYSTEM	mciGetDeviceID	MCIGETDEVICEID	703	UINT _far _pascal	LPCSTR lpstrName
+mmsystem.inc	MMSYSTEM	mciGetDeviceIDFromElementID	MCIGETDEVICEIDFROMELEMENTID	715	UINT _far _pascal	DWORD dwElementID, LPCSTR lpstrType
+mmsystem.inc	MMSYSTEM	mciGetErrorString	MCIGETERRORSTRING	706	BOOL _far _pascal	DWORD wError, LPSTR lpstrBuffer, UINT uLength
+mmsystem.inc	MMSYSTEM	mciSetYieldProc	MCISETYIELDPROC	714	BOOL _far _pascal	UINT uDeviceID, YIELDPROC fpYieldProc, DWORD dwYieldData
+mmsystem.inc	MMSYSTEM	mciGetCreatorTask	MCIGETCREATORTASK	717	HTASK _far _pascal	UINT uDeviceID
+mmsystem.inc	MMSYSTEM	mciGetYieldProc	MCIGETYIELDPROC	716	YIELDPROC _far _pascal	UINT uDeviceID, DWORD _far* lpdwYieldData
+ole.inc	OLECLI	OleDelete	OLEDELETE	2	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleRelease	OLERELEASE	40	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleSaveToStream	OLESAVETOSTREAM	3	OLESTATUS _far _pascal	LPOLEOBJECT, LPOLESTREAM
+ole.inc	OLECLI	OleEqual	OLEEQUAL	8	OLESTATUS _far _pascal	LPOLEOBJECT, LPOLEOBJECT 
+ole.inc	OLECLI	OleCopyToClipboard	OLECOPYTOCLIPBOARD	13	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleSetHostNames	OLESETHOSTNAMES	15	OLESTATUS _far _pascal	LPOLEOBJECT, LPCSTR, LPCSTR
+ole.inc	OLECLI	OleSetTargetDevice	OLESETTARGETDEVICE	16	OLESTATUS _far _pascal	LPOLEOBJECT, HGLOBAL
+ole.inc	OLECLI	OleSetBounds	OLESETBOUNDS	17	OLESTATUS _far _pascal	LPOLEOBJECT, const RECT _far*
+ole.inc	OLECLI	OleSetColorScheme	OLESETCOLORSCHEME	49	OLESTATUS _far _pascal	LPOLEOBJECT, const LOGPALETTE _far*
+ole.inc	OLECLI	OleQueryBounds	OLEQUERYBOUNDS	18	OLESTATUS _far _pascal	LPOLEOBJECT, RECT _far*
+ole.inc	OLECLI	OleQuerySize	OLEQUERYSIZE	56	OLESTATUS _far _pascal	LPOLEOBJECT, DWORD _far*
+ole.inc	OLECLI	OleDraw	OLEDRAW	19	OLESTATUS _far _pascal	LPOLEOBJECT, HDC, const RECT _far*, const RECT _far*, HDC
+ole.inc	OLECLI	OleQueryOpen	OLEQUERYOPEN	20	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleActivate	OLEACTIVATE	21	OLESTATUS _far _pascal	LPOLEOBJECT, UINT, BOOL, BOOL, HWND, const RECT _far*
+ole.inc	OLECLI	OleExecute	OLEEXECUTE	57	OLESTATUS _far _pascal	LPOLEOBJECT, HGLOBAL, UINT
+ole.inc	OLECLI	OleClose	OLECLOSE	27	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleUpdate	OLEUPDATE	22	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleReconnect	OLERECONNECT	23	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleGetLinkUpdateOptions	OLEGETLINKUPDATEOPTIONS	24	OLESTATUS _far _pascal	LPOLEOBJECT, OLEOPT_UPDATE _far*
+ole.inc	OLECLI	OleSetLinkUpdateOptions	OLESETLINKUPDATEOPTIONS	25	OLESTATUS _far _pascal	LPOLEOBJECT, OLEOPT_UPDATE
+ole.inc	OLECLI	OleQueryProtocol	OLEQUERYPROTOCOL	30	void _far* _far _pascal	LPOLEOBJECT, LPCSTR
+ole.inc	OLECLI	OleQueryReleaseStatus	OLEQUERYRELEASESTATUS	35	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleQueryReleaseError	OLEQUERYRELEASEERROR	36	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleQueryReleaseMethod	OLEQUERYRELEASEMETHOD	37	OLE_RELEASE_METHOD _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleQueryType	OLEQUERYTYPE	14	OLESTATUS _far _pascal	LPOLEOBJECT, long _far*
+ole.inc	OLECLI	OleQueryClientVersion	OLEQUERYCLIENTVERSION	59	DWORD _far _pascal	void
+ole.inc	OLESVR	OleQueryServerVersion	OLEQUERYSERVERVERSION	12	DWORD _far _pascal	void
+ole.inc	OLECLI	OleEnumFormats	OLEENUMFORMATS	26	OLECLIPFORMAT _far _pascal	LPOLEOBJECT, OLECLIPFORMAT
+ole.inc	OLECLI	OleGetData	OLEGETDATA	28	OLESTATUS _far _pascal	LPOLEOBJECT, OLECLIPFORMAT, HANDLE _far*
+ole.inc	OLECLI	OleSetData	OLESETDATA	29	OLESTATUS _far _pascal	LPOLEOBJECT, OLECLIPFORMAT, HANDLE
+ole.inc	OLECLI	OleQueryOutOfDate	OLEQUERYOUTOFDATE	31	OLESTATUS _far _pascal	LPOLEOBJECT
+ole.inc	OLECLI	OleRequestData	OLEREQUESTDATA	50	OLESTATUS _far _pascal	LPOLEOBJECT, OLECLIPFORMAT
+ole.inc	OLECLI	OleQueryLinkFromClip	OLEQUERYLINKFROMCLIP	9	OLESTATUS _far _pascal	LPCSTR, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleQueryCreateFromClip	OLEQUERYCREATEFROMCLIP	10	OLESTATUS _far _pascal	LPCSTR, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleCreateFromClip	OLECREATEFROMCLIP	12	OLESTATUS _far _pascal	LPCSTR, LPOLECLIENT, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleCreateLinkFromClip	OLECREATELINKFROMCLIP	11	OLESTATUS _far _pascal	LPCSTR, LPOLECLIENT, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleCreateFromFile	OLECREATEFROMFILE	38	OLESTATUS _far _pascal	LPCSTR, LPOLECLIENT, LPCSTR, LPCSTR, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleCreateLinkFromFile	OLECREATELINKFROMFILE	39	OLESTATUS _far _pascal	LPCSTR, LPOLECLIENT, LPCSTR, LPCSTR, LPCSTR, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleLoadFromStream	OLELOADFROMSTREAM	4	OLESTATUS _far _pascal	LPOLESTREAM, LPCSTR, LPOLECLIENT, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*
+ole.inc	OLECLI	OleCreate	OLECREATE	34	OLESTATUS _far _pascal	LPCSTR, LPOLECLIENT, LPCSTR, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleCreateInvisible	OLECREATEINVISIBLE	58	OLESTATUS _far _pascal	LPCSTR, LPOLECLIENT, LPCSTR, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*, OLEOPT_RENDER, OLECLIPFORMAT, BOOL
+ole.inc	OLECLI	OleCreateFromTemplate	OLECREATEFROMTEMPLATE	33	OLESTATUS _far _pascal	LPCSTR, LPOLECLIENT, LPCSTR, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*, OLEOPT_RENDER, OLECLIPFORMAT
+ole.inc	OLECLI	OleClone	OLECLONE	6	OLESTATUS _far _pascal	LPOLEOBJECT, LPOLECLIENT, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*
+ole.inc	OLECLI	OleCopyFromLink	OLECOPYFROMLINK	7	OLESTATUS _far _pascal	LPOLEOBJECT, LPCSTR, LPOLECLIENT, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*
+ole.inc	OLECLI	OleObjectConvert	OLEOBJECTCONVERT	32	OLESTATUS _far _pascal	LPOLEOBJECT, LPCSTR, LPOLECLIENT, LHCLIENTDOC, LPCSTR, LPOLEOBJECT _far*
+ole.inc	OLECLI	OleRename	OLERENAME	46	OLESTATUS _far _pascal	LPOLEOBJECT, LPCSTR
+ole.inc	OLECLI	OleQueryName	OLEQUERYNAME	48	OLESTATUS _far _pascal	LPOLEOBJECT, LPSTR, UINT _far*
+ole.inc	OLESVR	OleRevokeObject	OLEREVOKEOBJECT	11	OLESTATUS _far _pascal	LPOLECLIENT
+ole.inc	OLECLI	OleIsDcMeta	OLEISDCMETA	60	BOOL _far _pascal	HDC
+ole.inc	OLECLI	OleRegisterClientDoc	OLEREGISTERCLIENTDOC	41	OLESTATUS _far _pascal	LPCSTR, LPCSTR, long, LHCLIENTDOC _far*
+ole.inc	OLECLI	OleRevokeClientDoc	OLEREVOKECLIENTDOC	42	OLESTATUS _far _pascal	LHCLIENTDOC
+ole.inc	OLECLI	OleRenameClientDoc	OLERENAMECLIENTDOC	43	OLESTATUS _far _pascal	LHCLIENTDOC, LPCSTR
+ole.inc	OLECLI	OleRevertClientDoc	OLEREVERTCLIENTDOC	44	OLESTATUS _far _pascal	LHCLIENTDOC
+ole.inc	OLECLI	OleSavedClientDoc	OLESAVEDCLIENTDOC	45	OLESTATUS _far _pascal	LHCLIENTDOC
+ole.inc	OLECLI	OleEnumObjects	OLEENUMOBJECTS	47	OLESTATUS _far _pascal	LHCLIENTDOC, LPOLEOBJECT _far*
+ole.inc	OLESVR	OleRegisterServer	OLEREGISTERSERVER	2	OLESTATUS _far _pascal	LPCSTR, LPOLESERVER, LHSERVER _far*, HINSTANCE, OLE_SERVER_USE
+ole.inc	OLESVR	OleRevokeServer	OLEREVOKESERVER	3	OLESTATUS _far _pascal	LHSERVER
+ole.inc	OLESVR	OleBlockServer	OLEBLOCKSERVER	4	OLESTATUS _far _pascal	LHSERVER
+ole.inc	OLESVR	OleUnblockServer	OLEUNBLOCKSERVER	5	OLESTATUS _far _pascal	LHSERVER, BOOL _far*
+ole.inc	OLECLI	OleLockServer	OLELOCKSERVER	54	OLESTATUS _far _pascal	LPOLEOBJECT, LHSERVER _far*
+ole.inc	OLECLI	OleUnlockServer	OLEUNLOCKSERVER	55	OLESTATUS _far _pascal	LHSERVER
+ole.inc	OLESVR	OleRegisterServerDoc	OLEREGISTERSERVERDOC	6	OLESTATUS _far _pascal	LHSERVER, LPCSTR, LPOLESERVERDOC, LHSERVERDOC _far*
+ole.inc	OLESVR	OleRevokeServerDoc	OLEREVOKESERVERDOC	7	OLESTATUS _far _pascal	LHSERVERDOC
+ole.inc	OLESVR	OleRenameServerDoc	OLERENAMESERVERDOC	8	OLESTATUS _far _pascal	LHSERVERDOC, LPCSTR
+ole.inc	OLESVR	OleRevertServerDoc	OLEREVERTSERVERDOC	9	OLESTATUS _far _pascal	LHSERVERDOC
+ole.inc	OLESVR	OleSavedServerDoc	OLESAVEDSERVERDOC	10	OLESTATUS _far _pascal	LHSERVERDOC
+print.inc	GDI	ResetDC	RESETDC	376	HDC _far _pascal	HDC, const DEVMODE _far*

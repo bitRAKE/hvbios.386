@@ -79,7 +79,7 @@ segment CODE code preload discardable
 	invoke	DispatchMessage, far message
 	jmp	next_message
   finished:
-	mov	al,byte [message.wparam]
+	mov	al,byte [message.wParam]
 	mov	ah,4Ch
 	int	21h
 
@@ -182,7 +182,7 @@ callback MainWindow
 	invoke	PeekMessage, far message, 0, 0, 0, PM_REMOVE
 	test	ax,ax
 	jz	.no_message
-	cmp	[message.msg],12h		; WM_QUIT belongs to the main loop: put it back and leave
+	cmp	[message.message],WM_QUIT		; WM_QUIT belongs to the main loop: put it back and leave
 	je	.quit_seen
 	invoke	TranslateMessage, far message
 	invoke	DispatchMessage, far message
@@ -194,7 +194,7 @@ callback MainWindow
 	mov	[sharing],0
 	jmp	.zero
     .quit_seen:
-	invoke	PostQuitMessage, [message.wparam]
+	invoke	PostQuitMessage, [message.wParam]
 	jmp	.zero
 
   .about:
@@ -276,8 +276,8 @@ paint:
 
 show_line:					; AX = length, as wsprintf left it
 	invoke	TextOut, [dc], 12, [y], far buffer, ax
-	mov	ax,[metrics.height]
-	add	ax,[metrics.leading]
+	mov	ax,[metrics.tmHeight]
+	add	ax,[metrics.tmExternalLeading]
 	add	ax,4
 	add	[y],ax
 	ret
@@ -322,6 +322,7 @@ segment DATA data preload
 		dw COLOR_WINDOW+1
   wc.menu	dw 0, 0
   wc.class	dw 0, 0
+  assert $ - wc = sizeof.WNDCLASS
 
   enhanced	db '386 enhanced',0
   standard	db 'standard',0
@@ -354,17 +355,9 @@ segment DATA data preload
   c		dw 0
   d		dw 0
 
-  message	dw 0
-  message.msg	dw 0
-  message.wparam dw 0
-		dw 6 dup 0
-  ps		db 32 dup 0
-  metrics.height dw 0
-		dw 2 dup 0
-		dw 0
-  metrics.leading dw 0
-		db 21 dup 0
-  metrics = metrics.height
+  message	MSG
+  ps		PAINTSTRUCT
+  metrics	TEXTMETRIC
   buffer	db 128 dup 0
 
 ; ---- resources ----------------------------------------------------------------------------------
@@ -378,7 +371,7 @@ resource RT_MENU, ID_MENU
 		db '&Hog the CPU for 3 seconds',0
 		dw 0, CM_SHARE
 		db '&Share the CPU for 3 seconds',0
-		dw MF_SEPARATOR, 0
+		dw 0, 0		; version 0 menu template separator (empty item with ID zero)
 		db 0
 		dw MF_END, CM_EXIT
 		db 'E&xit',0
