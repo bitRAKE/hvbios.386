@@ -15,4 +15,8 @@
 *.grp
 *.386
 !vxd/hvbios.386
+!vxd/hyperv.386
+!vxd/hvinfo.com
+!vxd/hvwin.drv
+!vxd/hvoff.com
 __pycache__/

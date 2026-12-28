@@ -7,12 +7,14 @@
 ;	stack	8192
 ;
 ;	segment CODE code preload discardable
+;	(fixed instead of discardable: for whatever may be called by an interrupt)
 ;	segment DATA data preload		; the first data segment becomes DS and SS of the program
 ;	resource RT_MENU, 1			; data that follows is a resource
 ;	import	USER, MessageBox, wsprintf='_WSPRINTF', GetTickCount=13
 ;	export	WndProc
 ;
-; Programs only (no DLLs yet), up to 64 KB per segment. Import and segment names become fixups that Windows fills in
+; For a DLL or a driver, use  library  in place of  program ; entry, stack and data segment are optional then.
+; Up to 64 KB per segment. Import and segment names become fixups that Windows fills in
 ; when it loads the program:
 ;	dw CODE			the selector that segment CODE got
 ;	dd MessageBox		far pointer to an imported function
@@ -37,7 +39,7 @@ NE::
 	db	'NE', 5, 10
 	dw	NE.ENTRY_TABLE, NE.ENTRY_LENGTH
 	dd	0
-	dw	302h			; Windows program, separate data for every copy
+	dw	NE.KIND_FLAGS
 	dw	NE.AUTODATA, NE.HEAP_SIZE, NE.STACK_SIZE
 	dw	NE.IP, NE.CS, 0, NE.AUTODATA
 	dw	NE.SEGMENTS_TOTAL, NE.MODULES_TOTAL, NE.DESCRIPTION_LENGTH
@@ -59,6 +61,8 @@ NE.EXPORTS = 0
 NE.DATA_SEGMENT = 0
 NE.HEAP = 1024
 NE.STACK = 8192
+NE.LIBRARY = 0
+NE.ENTRIES = 0
 NE.OPEN = 0				; 1 = inside a segment, 2 = inside a resource
 
 virtual at 0
@@ -73,7 +77,15 @@ macro program? name*, description:'Assembled with flat assembler g'
 	NE.TITLE := description
 end macro
 
+macro library? name*, description:'Assembled with flat assembler g'
+	program name, description
+	NE.LIBRARY = 1
+	NE.HEAP = 0
+	NE.STACK = 0
+end macro
+
 macro entry? address*
+	NE.ENTRIES = NE.ENTRIES + 1
 	match seg:offs, address
 		NE.CS := seg - NE.segment
 		NE.IP := offs
@@ -131,7 +143,7 @@ macro segment? definition*
 		name := NE.segment + NE.SEGMENTS
 		NE.setflags attributes
 	else
-		err 'use  segment NAME code|data [preload] [discardable]'
+		err 'use  segment NAME code|data [preload] [discardable] [fixed]'
 	end match
 	repeat 1, n:NE.SEGMENTS
 		NE.seg#n.start := $% shr NE.SHIFT
@@ -166,10 +178,13 @@ macro NE.setflags words&
 		else match =discardable? more, list
 			NE.flags = NE.flags or 1000h
 			redefine list more
+		else match =fixed? more, list
+			NE.flags = NE.flags and not 10h
+			redefine list more
 		else match :, list
 			break
 		else
-			err 'segment attributes are: code data preload discardable'
+			err 'segment attributes are: code data preload discardable fixed'
 			break
 		end match
 	end while
@@ -370,6 +385,17 @@ postpone
 	NE.MODULES_TOTAL := NE.MODULES
 	NE.EXPORTS_TOTAL := NE.EXPORTS
 	NE.AUTODATA := NE.DATA_SEGMENT
+	if NE.LIBRARY & NE.DATA_SEGMENT
+		NE.KIND_FLAGS := 8301h		; library, one data segment for everyone
+	else if NE.LIBRARY
+		NE.KIND_FLAGS := 8300h		; library without data
+	else
+		NE.KIND_FLAGS := 302h		; program, separate data for every copy
+	end if
+	if NE.LIBRARY & ~ NE.ENTRIES
+		NE.CS := 0			; nothing to call when it is loaded
+		NE.IP := 0
+	end if
 	NE.HEAP_SIZE := NE.HEAP
 	NE.STACK_SIZE := NE.STACK
 	virtual at NE.TABLES

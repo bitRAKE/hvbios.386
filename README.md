@@ -6,6 +6,12 @@ it, without changing any Windows file. This repository also has a few tools for 
 **Bring your own copy of Windows and DOS.** There is no Windows code, Windows binary or disk image here, and please
 don't add any in issues or pull requests.
 
+## A driver that is growing
+[`vxd`](vxd/README.md) also has `hyperv.386`, which does the same and is the start of real Hyper-V support: it talks to the
+host over VMBus, gives Windows a mouse whose pointer follows the host's exactly and a 1920x1080 screen, sets the clock,
+and lets Hyper-V's Shut Down button close Windows and turn the VM off. It is experimental; `hvbios.386` is the one to
+use if you only want Windows to run.
+
 ## Write programs for it
 [`dev`](dev/README.md) adds 16-bit Windows output to fasmg, and has two example programs that show what development was like in
 1992. fasmg runs inside Windows 3.1 too, so you can edit, assemble and run without leaving it.
@@ -35,6 +41,7 @@ why Hyper-V would not boot it.
 ## A bigger screen
 Windows' own VGA driver gives 640x480. The third-party [VBESVGA driver](https://github.com/PluMGMK/vbesvga.drv) works in
 Hyper-V up to 1600x1200 with 65,536 colours, the largest mode its video BIOS has (tested with v1.0-beta5).
+With [`hyperv.386`](vxd/README.md) the same driver runs at 1920x1080 in 32-bit colour, on Hyper-V's own video device.
 
 ## What goes wrong in Hyper-V
 | Symptom | Cause | Fix |
