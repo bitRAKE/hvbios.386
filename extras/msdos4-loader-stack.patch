@@ -1,0 +1,16 @@
+--- a/v4.0/src/BIOS/MSLOAD.ASM
++++ b/v4.0/src/BIOS/MSLOAD.ASM
+@@ -304,8 +304,11 @@
+ 	assume	ds:nothing, es:nothing, ss:nothing
+ ;	 CLI				 ;Stop interrupts till stack ok
+ 	mov	ax,cs
+-	MOV	SS,AX			;Set up the stack to the known area.
+-	mov	sp, offset MyStack_Ptr
++	sub	ax,100h		;4 KB stack below the loader
++	cli
++	mov	ss,ax
++	mov	sp,1000h
++	sti
+ ;	 MOV	 SP,7C00h - 50		 ;Leave room for stack frame
+ ;	 MOV	 BP,7C00h - 50		 ;Point BP as stack index pointer
+ ;	 STI

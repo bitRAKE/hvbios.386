@@ -1,0 +1,18 @@
+# Never commit Windows, DOS or disk images
+*.img
+*.ima
+*.vfd
+*.vhd
+*.vhdx
+*.avhd*
+*.iso
+*.bin
+*.exe
+*.com
+*.dll
+*.drv
+*.sys
+*.grp
+*.386
+!vxd/hvbios.386
+__pycache__/

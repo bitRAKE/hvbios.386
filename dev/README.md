@@ -1,0 +1,55 @@
+# Writing Windows 3.1 programs with fasmg
+
+[flat assembler g](https://github.com/tgrysztar/fasmg) has a DOS version that needs a 32-bit DPMI host. Windows 3.1x in
+386 enhanced mode is one, so fasmg runs in an MS-DOS Prompt with nothing else installed. What it lacked was the "new
+executable" (NE) format of 16-bit Windows. `include/ne.inc` adds that.
+
+| File | |
+| --- | --- |
+| `include/ne.inc` | NE output: segments, fixups, imports, exports, resources |
+| `include/win16.inc` | API names, constants, `invoke`, `callback` |
+| `hello/hello.asm` | The smallest well-behaved program, 480 bytes |
+| `tour/tour.asm` | A window, menu, dialog, icon and timer in 4,400 bytes; it shows how Windows 3.1 worked |
+
+## Build inside Windows 3.1
+On the host, with a copy of the fasmg repository:
+
+    python tools\make_devkit.py C:\src\fasmg C:\vm\devkit.vfd
+    Set-VMFloppyDiskDrive -VMName 'Windows 3.1' -Path C:\vm\devkit.vfd
+
+In an MS-DOS Prompt in the VM:
+
+    A:\INSTALL
+    C:\DEV\BUILD
+
+Then edit `C:\DEV\TOUR\TOUR.ASM` in Notepad, build again, and start `C:\DEV\TOUR.EXE` with File, Run. That was the working day.
+`BUILD` also builds `HVBIOS.386`, the driver from this repository. The results are the same bytes as on the host.
+
+## Build on the host
+
+    set INCLUDE=C:\src\fasmg\packages\x86\include;%CD%\dev\include
+    fasmg dev\tour\tour.asm tour.exe
+
+64-bit Windows cannot run the result; the VM can.
+
+## What to look for
+Start `TOUR.EXE` twice.
+
+- **Shared code, private data.** Both windows show the same CS and different DS. The second copy sees the first one as its
+  "previous instance", and uses the window class that the first one registered.
+- **Taking turns.** Demo, *Hog the CPU* loops for three seconds without asking for a message. The timers of both windows stop,
+  and so does everything else in Windows. *Share the CPU* does the same with `PeekMessage` in the loop, and the timers keep
+  counting. One careless program was enough to freeze the desktop.
+- **Segments.** A pointer is a selector and a 16-bit offset. Stack, static data and local heap share one 64 KB segment.
+- **Free system resources.** USER and GDI kept their objects in 64 KB heaps, for all programs together. They could run out
+  with megabytes of memory free.
+- **Callbacks.** Windows calls your window procedure with the wrong DS. See `callback` in `win16.inc` for how exported
+  functions, `MakeProcInstance` and three patched bytes solve it.
+- **No protection.** The hourglass, the 32 timers, the resources: every program was trusted to give things back.
+
+The code uses 286 instructions only, so it also runs in standard mode. fasmg itself needs 386 enhanced mode.
+
+## Limits of ne.inc
+Programs only, no DLLs. Resources have numbers, not names. Fixups cover far calls, far pointers to imports and segment
+selectors. Imports are by name unless you give an ordinal (`import USER, MessageBox=1`); ordinals, and the functions in `win16.inc`
+that the two programs do not use, have not been tried yet.
