@@ -22,7 +22,14 @@ HV_SHUTDOWN	= 11000h
 HV_TIME		= 15000h
 HV_HEARTBEAT	= 19000h
 HV_VIDEO	= 1D000h		; 5 pages each
-if defined DOS_GUEST
+if defined HVSOCK
+  if defined DOS_GUEST
+    HV_SOCKET = HV_VIDEO
+  else
+    HV_SOCKET = 27000h
+  end if
+  HV_PAGES = (HV_SOCKET shr 12) + 12
+else if defined DOS_GUEST
 HV_PAGES	= HV_VIDEO shr 12	; BIOS display, no synthetic framebuffer
 else
 HV_PAGES	= 27h
@@ -472,8 +479,21 @@ vmbus.wait:				; one three-second deadline, including unrelated messages
 	cmp	ecx,OFFER.connection+4-SLOT.data
 	jb	.release
 	call	vmbus.offer
+if defined HVSOCK
+	cmp	ebx,MSG_OFFER
+	jne	.release
+	cmp	[sock.channel+CHANNEL.number],0
+	jne	.accept
+end if
 	jmp	.release
     .match:
+if defined HVSOCK
+	cmp	ebx,MSG_OFFER
+	jne	@f
+	cmp	eax,MSG_TL_CONNECT_RESULT
+	je	.timeout_release
+    @@:
+end if
 	cmp	eax,ebx
 	jne	.release
 	cmp	eax,MSG_CONNECTED
@@ -517,6 +537,11 @@ vmbus.wait:				; one three-second deadline, including unrelated messages
     .release:
 	call	vmbus.release
 	jmp	.poll
+if defined HVSOCK
+    .timeout_release:
+	call	vmbus.release
+	jmp	.timeout
+end if
     .accept:
 	push	esi
 	add	esi,SLOT.data
@@ -605,6 +630,14 @@ end if
 
 vmbus.offer:				; ESI -> message slot
 	pushad
+if defined HVSOCK
+	test	word [esi+OFFER.flags],OFFER_TLNPI_PROVIDER
+	jz	@f
+	call	sock.offered
+	popad
+	ret
+    @@:
+end if
 	cld
 	mov	edx,devices.list-4
     .device:				; does this driver use it?
@@ -612,6 +645,10 @@ vmbus.offer:				; ESI -> message slot
 	mov	ebx,[edx]
 	test	ebx,ebx
 	jz	.show
+if defined HVSOCK
+	cmp	ebx,sock.channel
+	je	.device
+end if
 	push	esi
 	lea	esi,[esi+OFFER.class]
 	lea	edi,[ebx+CHANNEL.class]

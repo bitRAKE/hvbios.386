@@ -89,6 +89,14 @@ multiplex:
 	jmp	far [cs:old_mux]
 
 api:					; same AX=0/1 contract as HYPERV.386
+if defined HVSOCK
+	cmp	ax,7
+	je	sock.dos
+	cmp	ax,8
+	je	sock.dos
+	cmp	ax,9
+	je	sock.dos
+end if
 	cmp	ax,1
 	je	.copy
 	mov	ax,100h

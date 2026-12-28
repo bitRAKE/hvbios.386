@@ -10,6 +10,10 @@ don't add any in issues or pull requests.
 
 [HVDOS.COM](vxd/DOS.md) runs at the real-mode DOS prompt with HIMEM.SYS. It provides text-mode mouse input, heartbeat, time synchronization and host power requests. It hands VMBus to the Windows driver when enhanced-mode Windows starts.
 
+## Hyper-V socket audio
+
+The [optional PCM build](audio/README.md) connects a Win16 application or standalone DOS program to a Win64 fasmg companion. It plays short clips on the host through Hyper-V sockets. The normal driver builds are unchanged.
+
 ## A driver that is growing
 [`vxd`](vxd/README.md) also has `hyperv.386`, which does the same and is the start of real Hyper-V support: it talks to the
 host over VMBus, gives Windows a mouse whose pointer follows the host's exactly and a 1920x1080 screen, sets the clock,

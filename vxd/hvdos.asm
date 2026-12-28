@@ -118,6 +118,9 @@ end if
 include 'hyperv/vmbus.inc'
 include 'hyperv/channel.inc'
 include 'hyperv/devices.inc'
+if defined HVSOCK
+	include 'hyperv/socket.inc'
+end if
 include 'hyperv/mouse.inc'
 include 'hyperv/services.inc'
 include 'hyperv/power.inc'

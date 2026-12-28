@@ -6,6 +6,9 @@ POLL_PERIOD	= 100			; ms while neither mouse nor video needs faster service
 
 	gap
 devices.list	dd mouse.channel
+if defined HVSOCK
+		dd sock.channel
+end if
 if ~ defined DOS_GUEST
 		dd video.channel
 end if
@@ -13,6 +16,9 @@ end if
 
 	gap
 devices.start:				; at Init_Complete, connected
+if defined HVSOCK & ~ defined FAKE
+	call	sock.connect
+end if
 	call	mouse.start
 if defined DOS_GUEST
 	jmp	services.start

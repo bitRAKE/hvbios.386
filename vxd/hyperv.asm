@@ -156,11 +156,12 @@ api:
 ;	AX=4	how to turn the computer off: see power.report
 ;	AX=5	the time of the host: see time.report
 ;	AX=6	the pointer has the shape at ES:DI, 0 for none; returns AX = 1 if the host draws it, 0 if it cannot
+; AX=7/8/9 are reserved for optional socket builds. See hyperv/socket.inc.
 pm_api:
 	cld
 if defined SERIAL
-	cmp	word [Client.eax],6	; far too often
-	je	@f
+	cmp	word [Client.eax],6	; pointer and stream traffic are too frequent to log
+	jae	@f
 	push	eax
 	say	'Windows asks '
 	mov	ax,word [Client.eax]
@@ -193,6 +194,14 @@ end if
 	je	time.report
 	cmp	ax,6
 	je	video.point
+if defined HVSOCK
+	cmp	ax,7
+	je	sock.win
+	cmp	ax,8
+	je	sock.win
+	cmp	ax,9
+	je	sock.win
+end if
 	sub	ax,2
 	cmp	ax,1
 	ja	.done
@@ -217,6 +226,9 @@ end if
 include 'hyperv/vmbus.inc'
 include 'hyperv/channel.inc'
 include 'hyperv/devices.inc'
+if defined HVSOCK
+	include 'hyperv/socket.inc'
+end if
 include 'hyperv/windows.inc'
 include 'hyperv/mouse.inc'
 include 'hyperv/video.inc'
