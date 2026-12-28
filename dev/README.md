@@ -8,6 +8,10 @@ executable" (NE) format of 16-bit Windows. `include/ne.inc` adds that.
 | --- | --- |
 | `include/ne.inc` | NE output: segments, fixups, imports, exports, resources |
 | `include/win16.inc` | API names, constants, `invoke`, `callback` |
+| include/dos.inc | Real-mode DOS, XMS, vectors and Windows broadcasts |
+| include/pm386.inc | Segment and descriptor table layouts for the DOS mode switch |
+| include/mouse33.inc | DOS mouse calls, axes and button records |
+| include/hyperv.inc | Shared Hyper-V MSRs, messages and ring fields |
 | `hello/hello.asm` | The smallest well-behaved program, 480 bytes |
 | `tour/tour.asm` | A window, menu, dialog, icon and timer in 4,400 bytes; it shows how Windows 3.1 worked |
 
@@ -23,7 +27,7 @@ In an MS-DOS Prompt in the VM:
     C:\DEV\BUILD
 
 Then edit `C:\DEV\TOUR\TOUR.ASM` in Notepad, build again, and start `C:\DEV\TOUR.EXE` with File, Run. That was the working day.
-`BUILD` also builds `HVBIOS.386`, the driver from this repository. The results are the same bytes as on the host.
+BUILD also produces HVBIOS.386, HYPERV.386, HVDOS.COM, HVINFO.COM and DOSPROBE.COM. See [standalone DOS support](../vxd/DOS.md) for loading the resident driver after leaving Windows.
 
 ## Build on the host
 
@@ -47,7 +51,7 @@ Start `TOUR.EXE` twice.
   functions, `MakeProcInstance` and three patched bytes solve it.
 - **No protection.** The hourglass, the 32 timers, the resources: every program was trusted to give things back.
 
-The code uses 286 instructions only, so it also runs in standard mode. fasmg itself needs 386 enhanced mode.
+HELLO and TOUR use 286 instructions and can run in standard mode. fasmg itself needs 386 enhanced mode.
 
 ## Limits of ne.inc
 Programs only, no DLLs. Resources have numbers, not names. Fixups cover far calls, far pointers to imports and segment

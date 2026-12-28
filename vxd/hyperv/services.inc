@@ -274,6 +274,10 @@ heartbeat.handle:
 	gap
 
 shutdown.handle:
+if defined DOS_GUEST
+	jmp	dos.shutdown
+end if
+if ~ defined DOS_GUEST
 	cmp	[windows.task],0	; nobody to ask
 	je	.failed
 	mov	eax,[SERVICE.how]
@@ -282,6 +286,7 @@ shutdown.handle:
 	ja	.failed
 	add	eax,WINDOWS_SHUTDOWN
 	jmp	windows.ask
+end if
     .failed:
 	mov	[SERVICE.status],SERVICE_FAILED
 	ret
@@ -370,8 +375,13 @@ time.handle:
 	call	time.now
 	jc	.done
 	mov	[time.asked],eax
+if defined DOS_GUEST
+	mov	[dos.set_clock],1
+	ret
+else
 	mov	eax,WINDOWS_TIME
 	jmp	windows.ask
+end if
     .odd:
 	sayline 'Time sync: the clock of this computer is too far off to tell the time zone'
     .done:
@@ -576,6 +586,9 @@ clock.read:				; the clock chip. Returns EAX = seconds since 1980
 	ret
 
 clock.register:				; AL = number. Returns AL
+if defined DOS_GUEST
+	or	al,80h			; keep NMIs masked until the real-mode IDT is usable
+end if
 	out	70h,al
 	jmp	@f
     @@:	in	al,71h

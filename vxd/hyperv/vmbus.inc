@@ -6,31 +6,7 @@
 ; Messages from the host arrive in a page of 16 slots, one per synthetic interrupt source. This driver polls its
 ; slot instead of taking an interrupt, because Windows 3.1x knows nothing about the local APIC.
 
-MSR_GUEST_OS_ID	= 40000000h
-MSR_HYPERCALL	= 40000001h
-MSR_TIME	= 40000020h		; 100 ns units
-MSR_SCONTROL	= 40000080h
-MSR_SIEFP	= 40000082h
-MSR_SIMP	= 40000083h
-MSR_EOM		= 40000084h
-MSR_SINT2	= 40000092h
-
-; Who we are: vendor 1 (Microsoft), OS 2 (Windows 3.x), version 3.10, build 103
-GUEST_OS_ID	= 0001_02_03_0A_00_0067h
-
-SINT_MASKED	= 1 shl 16
-SINT_POLLING	= 1 shl 18
-VMBUS_VECTOR	= 0F0h			; never raised while polling, but it has to be a valid one
-
-HvPostMessage	= 5Ch
-
-MSG_OFFER	= 1
-MSG_REQUEST_OFFERS = 3
-MSG_OFFERS_DONE	= 4
-MSG_CONNECT	= 14
-MSG_CONNECTED	= 15
-MSG_UNLOAD	= 16
-MSG_UNLOADED	= 17
+include 'hyperv.inc'
 
 ; One physically contiguous block
 HV_CALL		= 0			; hypercall code, supplied by the hypervisor
@@ -46,50 +22,12 @@ HV_SHUTDOWN	= 11000h
 HV_TIME		= 15000h
 HV_HEARTBEAT	= 19000h
 HV_VIDEO	= 1D000h		; 5 pages each
+if defined DOS_GUEST
+HV_PAGES	= HV_VIDEO shr 12	; BIOS display, no synthetic framebuffer
+else
 HV_PAGES	= 27h
+end if
 LOG_SIZE	= 2000h
-
-virtual at 0				; HvPostMessage input
-  POST:
-	.connection dd ?,?
-	.type	dd ?
-	.size	dd ?
-	.data:
-end virtual
-
-virtual at 0				; message slot
-  SLOT:
-	.type	dd ?
-	.size	db ?
-	.flags	db ?
-	.rsvd	dw ?
-	.sender	dq ?
-	.data	dd ?,?			; VMBus message: type, padding, contents
-end virtual
-
-virtual at SLOT.data			; an offer, as it lies in the slot
-  OFFER:
-	.header	 dd ?,?
-	.class	 db 16 dup ?
-	.instance db 16 dup ?
-	.rsvd	 db 16 dup ?
-	.flags	 dw ?
-	.mmio	 dw ?			; MB
-	.user	 db 120 dup ?
-	.sub	 dw ?,?
-	.channel dd ?
-	.monitor db ?
-	.flags1	 db ?
-	.flags2	 dw ?
-	.connection dd ?
-end virtual
-
-macro setmsr? number*, low*, high:0
-	mov	ecx,number
-	mov	eax,low
-	mov	edx,high
-	wrmsr
-end macro
 
 ; ---- memory, at Device_Init (contiguous pages can only be had this early) -----------------------
 	gap
@@ -221,7 +159,15 @@ vmbus.begin_all:
 	test	al,1
 	jz	.enable_calls
 	and	eax,0FFFFF000h		; the BIOS has a hypercall page: share it
+if defined DOS_GUEST
+	cmp	dword [vmbus.saved_hypercall+8],0
+	jne	.restore
+	test	eax,100000h		; inaccessible when a DOS client masks A20
+	jnz	.restore
+	sub	eax,[dos.base]
+else
 	VMMcall _MapPhysToLinear, eax, 1000h, 0
+end if
 	cmp	eax,-1
 	jne	.calls
 	sayline 'Cannot map the hypercall page of the BIOS'
@@ -280,8 +226,10 @@ vmbus.begin_all:
 
 vmbus.stop:
 if defined FAKE
+if ~ defined DOS_GUEST
 	call	video.hide
 	mov	[video.ready],0
+end if
 	mov	[vmbus.online],0
 	ret
 end if
@@ -291,9 +239,11 @@ end if
 	mov	[poll.stopping],1
 	mov	[mouse.target],0
 	mov	[mouse.ready],0
+if ~ defined DOS_GUEST
 	mov	[windows.task],0
 	call	video.hide
 	mov	[video.ready],0
+end if
 	mov	esi,devices.list
 	cld
     .device:
@@ -627,6 +577,7 @@ vmbus.rescind:
 	mov	[ebx+CHANNEL.number],0
 	mov	[ebx+CHANNEL.shared],0
 	mov	[ebx+CHANNEL.notify],0
+if ~ defined DOS_GUEST
 	cmp	ebx,video.channel
 	jne	@f
 	mov	[video.ready],0
@@ -635,12 +586,15 @@ vmbus.rescind:
 	mov	[video.active],0
 	mov	[video.retry],0
 	mov	[video.cursor_retry],0
+end if
     @@:	cmp	ebx,mouse.channel
 	jne	@f
+if ~ defined DOS_GUEST
 	push	eax
 	xor	eax,eax
 	call	mouse.attach
 	pop	eax
+end if
 	mov	[mouse.ready],0
     @@:	say	'The host took back device '
 	call	log.dec
@@ -673,10 +627,12 @@ vmbus.offer:				; ESI -> message slot
 	mov	[ebx+CHANNEL.number],eax
 	mov	eax,[esi+OFFER.connection]
 	mov	[ebx+CHANNEL.connection],eax
+if ~ defined DOS_GUEST
 	cmp	ebx,video.channel
 	jne	.show
 	movzx	eax,[esi+OFFER.mmio]
 	mov	[video.megabytes],eax
+end if
     .show:
 	inc	[vmbus.offers]
 	say	'  '

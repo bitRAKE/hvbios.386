@@ -17,6 +17,7 @@
 !vxd/hvbios.386
 !vxd/hyperv.386
 !vxd/hvinfo.com
+!vxd/hvdos.com
 !vxd/hvwin.drv
 !vxd/hvoff.com
 __pycache__/

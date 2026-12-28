@@ -16,12 +16,19 @@ with tempfile.TemporaryDirectory() as t:
     subprocess.run([fasmg / "core/fasmg.exe", fasmg / "core/source/dos/fasmg.asm", exe], check=True)
     files = {"FASMG/FASMG.EXE": exe.read_bytes(), "FASMG/LICENSE.TXT": (fasmg / "core/license.txt").read_bytes()}
 inc = fasmg / "packages/x86/include"
-for p in [*(inc / "cpu").glob("*.inc"), *(inc / "macro").glob("@@.inc")]:        # the CPU files include each other
-    files[f"FASMG/INCLUDE/{p.parent.name}/{p.name}".upper()] = p.read_bytes()
-for source, target in (("dev/build.bat", ""), ("dev/include/ne.inc", "INCLUDE/"), ("dev/include/win16.inc", "INCLUDE/"),
-                       ("dev/hello/hello.asm", "HELLO/"), ("dev/tour/tour.asm", "TOUR/"), ("vxd/hvbios.asm", "VXD/")):
-    text = (here / source).read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")      # Notepad needs CR LF
-    files[f"DEV/{target}{Path(source).name}".upper()] = text
+# Preserve the toolkit's relative paths. STRUCT.INC imports UTILITY/XCALM.INC.
+for path in [*(inc / "cpu").glob("*.inc"),
+             *(inc / "macro" / n for n in ("@@.inc", "struct.inc", "proc32.inc")),
+             fasmg / "packages/utility/xcalm.inc"]:
+    files["FASMG/" + path.relative_to(fasmg / "packages").as_posix().upper()] = path.read_bytes()
+sources = ["dev/build.bat", "dev/hello/hello.asm", "dev/tour/tour.asm", "test/dosprobe.asm",
+           "vxd/hvbios.asm", "vxd/hyperv.asm", "vxd/hvdos.asm", "vxd/hvinfo.asm"]
+for folder in ("dev/include", "vxd/include", "vxd/hyperv", "vxd/dos"):
+    sources.extend(sorted(p.relative_to(here).as_posix() for p in (here / folder).glob("*.inc")))
+for source in sources:
+    name = source if source.startswith("dev/") else "dev/" + source
+    text = (here / source).read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    files[name.upper()] = text
 folders = sorted({"/".join(p.split("/")[:i]).upper() for p in files for i in range(1, p.count("/") + 1)})
 bat = ["@ECHO OFF"]
 for f in folders:

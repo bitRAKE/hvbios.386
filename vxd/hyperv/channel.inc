@@ -3,32 +3,6 @@
 ; A channel is described by a CHANNEL record. EBX -> record in every call here.
 ; Nothing in this file waits for an interrupt: the device looks into its receive ring when it wants to.
 
-HvSignalEvent	= 5Dh
-HV_FAST		= 10000h		; parameters in registers
-
-MSG_RESCIND	= 2
-MSG_OPEN	= 5
-MSG_OPENED	= 6
-MSG_CLOSE	= 7
-MSG_MEMORY	= 8			; share memory with the host
-MSG_MEMORY_SHARED = 10
-MSG_MEMORY_RETURN = 11
-MSG_MEMORY_RETURNED = 12
-
-PACKET_DATA	= 6
-PACKET_REPLY	= 1			; flag: tell me when this has been processed
-
-virtual at 0				; first page of a ring: the indexes. The others have the data
-  RING:
-	.write	 dd ?			; next byte to be written, next byte to be read: empty when they are equal
-	.read	 dd ?
-	.quiet	 dd ?			; the reader does not want to be told about new packets
-	.wanted	 dd ?			; the writer waits until this many bytes are free
-		 dd 12 dup ?
-	.features dd ?			; bit 0: .wanted is used
-	.data	 = 1000h
-end virtual
-
 virtual at 0
   CHANNEL:
 	.class	 db 16 dup ?

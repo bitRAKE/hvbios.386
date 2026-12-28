@@ -20,9 +20,11 @@ fake.start:
 	mov	[eax+CHANNEL.open],1
 	jmp	@b
     @@:	sayline 'Fake host'
+if ~ defined DOS_GUEST
 	mov	[video.channel+CHANNEL.number],1
 	mov	[video.megabytes],8
 	call	video.start
+end if
 	call	power.find
 	say	'Power: '
 	mov	ax,[power.port_a]
@@ -57,7 +59,9 @@ fake.start:
 	pop	esi
 	jmp	.service
     .done:
+if ~ defined DOS_GUEST
 	call	poll.arm
+end if
 	popad
 	ret
 
@@ -109,7 +113,9 @@ fake.answers:				; what did the guest say?
 	gap
 fake.tick:
 	pushad
+if ~ defined DOS_GUEST
 	call	fake.video
+end if
 	call	fake.answers
 	cmp	[mouse.target],0
 	je	.done
@@ -120,8 +126,15 @@ fake.tick:
 	cmp	eax,150
 	je	.heartbeat
 if FAKE > 1
+if defined DOS_GUEST
+	cmp	eax,180
+else
 	cmp	eax,900
+end if
 	je	.shutdown
+end if
+if defined DOS_GUEST
+	imul	eax,6
 end if
 	sub	eax,300			; wait 3 seconds for Program Manager
 	jb	.done
@@ -207,6 +220,7 @@ end if
 	jmp	.done
 
 	gap
+if ~ defined DOS_GUEST
 fake.video:				; the host's side of the screen
 	pushad
 	mov	ebx,video.channel
@@ -362,6 +376,7 @@ fake.screen:				; set or leave the mode, through the ports of QEMU's (Bochs') ca
 	out	dx,ax
 	ret
 
+end if
 FAKE_X = 42*8000h/1600
 FAKE_Y = 52*8000h/1200
 

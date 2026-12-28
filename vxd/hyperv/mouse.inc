@@ -226,6 +226,7 @@ mouse.queue_add:			; EAX = position, EDX = buttons
 	pop	ebx ecx
 	ret
 
+if ~ defined DOS_GUEST
 mouse.flush:				; after the ring has been emptied
 	cmp	[mouse.queued],0
 	je	@f
@@ -336,6 +337,7 @@ mouse.attach:				; EAX = selector:offset of mouse_event, 0 to stop. Returns EAX 
 	xor	eax,eax
 	ret
 
+end if
 ; ---- data ---------------------------------------------------------------------------------------
 	gap
 

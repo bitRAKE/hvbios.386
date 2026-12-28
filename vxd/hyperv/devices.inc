@@ -5,11 +5,18 @@
 POLL_PERIOD	= 100			; ms while neither mouse nor video needs faster service
 
 	gap
-devices.list	dd mouse.channel, video.channel, shutdown.channel, time.channel, heartbeat.channel, 0
+devices.list	dd mouse.channel
+if ~ defined DOS_GUEST
+		dd video.channel
+end if
+		dd shutdown.channel, time.channel, heartbeat.channel, 0
 
 	gap
 devices.start:				; at Init_Complete, connected
 	call	mouse.start
+if defined DOS_GUEST
+	jmp	services.start
+else
 	call	video.start
 	call	services.start
 	jmp	poll.arm
@@ -58,6 +65,7 @@ poll.arm:
     .armed:
 	ret
 
+end if
 poll.tick:
 	cld
 	pushad
@@ -87,12 +95,14 @@ end if
 	call	devices.poll
 	jmp	.device
     .polled:
+if ~ defined DOS_GUEST
 	call	mouse.flush
 	call	windows.retry
 	call	video.recover
 	call	poll.period
 	call	video.tick
 	call	poll.arm
+end if
     .done:
 	popad
 	ret

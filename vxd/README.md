@@ -115,7 +115,7 @@ turn the VM off or restart it. The way of a request:
 - With an MS-DOS Prompt open, Windows 3.1x refuses to end and says so. The VM keeps running.
 - Nothing is forced, even if the host asks for that.
 - Program Manager does not save its settings on this way out, even with *Save Settings on Exit* checked.
-- It works while Windows runs in 386 enhanced mode, not at the DOS prompt.
+- The Windows driver serves 386 enhanced mode. [HVDOS.COM](DOS.md) serves the standalone MS-DOS 6.22 prompt.
 
 **The clock** is set when Windows starts and then once a minute, so a time set by hand does not last. To prevent that, turn
 off *Time synchronization* in the VM's integration services. The driver takes the time zone from the difference between
@@ -136,7 +136,7 @@ What a Windows 11 host (hypervisor 10.0.26100) offers:
 On another hypervisor, or none, the driver only does what the BIOS part does.
 
 ## Next
-1. **Mouse for DOS programs**, **keyboard**.
+1. **Mouse in Windows DOS boxes and DOS graphics modes**, **keyboard**.
 2. **Disk**, then perhaps network.
 
 ## Testing

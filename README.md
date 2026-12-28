@@ -6,6 +6,10 @@ it, without changing any Windows file. This repository also has a few tools for 
 **Bring your own copy of Windows and DOS.** There is no Windows code, Windows binary or disk image here, and please
 don't add any in issues or pull requests.
 
+## Standalone MS-DOS 6.22
+
+[HVDOS.COM](vxd/DOS.md) runs at the real-mode DOS prompt with HIMEM.SYS. It provides text-mode mouse input, heartbeat, time synchronization and host power requests. It hands VMBus to the Windows driver when enhanced-mode Windows starts.
+
 ## A driver that is growing
 [`vxd`](vxd/README.md) also has `hyperv.386`, which does the same and is the start of real Hyper-V support: it talks to the
 host over VMBus, gives Windows a mouse whose pointer follows the host's exactly and a 1920x1080 screen, sets the clock,
@@ -60,7 +64,9 @@ with it, Program Manager starts, and a DOS command run from Windows writes to th
 `new-win31-vm.ps1` was tested with an existing disk, but not yet with `-NewDiskMB` or a DOS setup floppy. In QEMU, `test/hvtest.asm`
 reproduces both BIOS behaviours. The programs in `dev` were built and run in both.
 
-**Not tested yet:** retail Windows 3.1, 3.11 and Windows for Workgroups 3.11, MS-DOS 5 and 6, Intel hosts, disks
+**Separate unified driver tests** covered MS-DOS 6.22, a 500 MiB disk and 64 MiB RAM. See [the DOS notes](vxd/DOS.md).
+
+**Still untested for the original HVBIOS driver** are retail Windows 3.1, 3.11 and Windows for Workgroups 3.11, MS-DOS 5 and 6, Intel hosts, disks
 over 64 MB. The driver uses only services from the Windows 3.1 DDK interface, so the others should work.
 Reports are welcome.
 

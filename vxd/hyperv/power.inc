@@ -7,6 +7,10 @@
 
 	gap
 power.find:
+if defined DOS_GUEST
+	cmp	[power.known],0		; reuse ACPI values measured with A20 enabled
+	jne	.return
+end if
 	pushad
 	mov	eax,0E0000h
 	mov	ecx,20000h
@@ -82,6 +86,7 @@ power.find:
 	mov	[power.known],1
     .none:
 	popad
+    .return:
 	ret
     .element:				; ESI -> small number. Returns AH
 	mov	ah,[esi]		; 0 and 1 stand for themselves
@@ -108,6 +113,12 @@ power.table:				; EAX = physical address. Returns ESI -> table, ECX = size. Carr
     @@:	ret
 
 power.map:				; EAX = physical address, ECX = bytes. Returns ESI = linear. Carry set if it failed
+if defined DOS_GUEST
+	mov	esi,eax
+	sub	esi,[dos.base]
+	clc
+	ret
+else
 	push	eax ecx edx
 	VMMcall _MapPhysToLinear, eax, ecx, 0
 	mov	esi,eax
@@ -121,6 +132,8 @@ power.map:				; EAX = physical address, ECX = bytes. Returns ESI = linear. Carry
 	pop	edx ecx eax
 	ret
 
+end if
+if ~ defined DOS_GUEST
 power.report:				; for HVWIN.DRV. AX = 1: BX, CX = ports, DH, DL = values for them; SI = port to turn
 	movzx	eax,[power.known]	; ACPI on, or 0, DI = value for it
 	mov	word [Client.eax],ax
@@ -137,6 +150,7 @@ power.report:				; for HVWIN.DRV. AX = 1: BX, CX = ports, DH, DL = values for th
 	mov	word [Client.edi],ax
 	ret
 
+end if
 align 4
 power.port_a	dw 0
 power.port_b	dw 0
