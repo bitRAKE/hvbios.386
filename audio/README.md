@@ -1,5 +1,7 @@
 # Hyper-V socket audio for Windows 3.1 and DOS 6.22
 
+For native Windows application playback see [HVWAVE.DRV installation and usage](WaveOut.md) and [waveOut verification](WaveTest.md). The native driver shares the host and VxD with the direct clients below.
+
 This optional build sends short mono PCM clips from a Win16 application or a real-mode DOS program to the Windows host. The Win64 console companion plays them on the default wave output device in the current desktop session. The drivers, clients and host are written in fasmg. PowerShell handles building and host registration.
 
 ```text
@@ -8,7 +10,7 @@ HVPLAY.EXE -> HYPERV.386 --+
 HVPLAY.COM -> HVDOS.COM ---+
 ```
 
-Use one player at a time. Other programs need to call the new interface to use it. There is no system multimedia driver, Sound Blaster port emulation, recording, mixing or continuous streaming in this version.
+Use one client at a time. The direct players use a private interface. Ordinary Windows applications can use HVWAVE.DRV through MMSYSTEM. Sound Blaster port emulation, recording, mixing and gapless streaming are outside this implementation.
 
 ## Try the packaged build
 
@@ -79,7 +81,7 @@ Get the far entry point with INT 2Fh, AX=1684h, BX=4856h, ES:DI initially zero. 
 
 The channel uses a guest-initiated TL connect to `31445541-facb-11e6-bd58-64006a7986d3`. The driver matches the offered service and guest endpoint, opens a pair of six-page rings and carries in-band pipe data. Each direction has 20 KiB for packets after its index page. The guest buffers up to 256 bytes of replies. An oversized reply or malformed pipe header closes the local receive path. The socket is a byte stream. Packet boundaries have no framing significance.
 
-The application protocol is defined in `dev/include/wire.inc`. All fields are little-endian DWORDs. Send a 24-byte header with ASCII `HVA1`, caller tag (`WIN1` or `DOS1`), PCM byte count, sample rate, bits per sample and checksum, followed by the raw mono samples. The host permits 1 through 65,536 bytes with complete samples. Compute the checksum from zero by rotating left five bits and adding the next unsigned byte modulo 2^32 for each byte. The host rejects malformed or mismatched input by closing the stream.
+The application protocol is defined in `dev/include/wire.inc`. All fields are little-endian DWORDs. Send a 24-byte header with ASCII `HVA1`, caller tag (WIN1, DOS1 or a native waveOut sequence number), PCM byte count, sample rate, bits per sample and checksum, followed by the raw mono samples. The host permits 1 through 65,536 bytes with complete samples. Compute the checksum from zero by rotating left five bits and adding the next unsigned byte modulo 2^32 for each byte. The host rejects malformed or mismatched input by closing the stream.
 
 Wait for the 16-byte reply containing `ACK1`, echoed tag, status and calculated checksum before starting another clip. Status zero requires successful playback completion. A nonzero value reports a wave output error or FFFFh for playback timeout. Idle connections can wait indefinitely between clips. The host limits individual blocking transfers within a clip to 15 seconds and waits up to 12 seconds for playback. The guest retries with a Win16 message timer or DOS interrupt wait and a 15-second deadline.
 

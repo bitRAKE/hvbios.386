@@ -21,7 +21,8 @@ for path in [*(inc / "cpu").glob("*.inc"),
              *(inc / "macro" / n for n in ("@@.inc", "struct.inc", "proc32.inc")),
              fasmg / "packages/utility/xcalm.inc"]:
     files["FASMG/" + path.relative_to(fasmg / "packages").as_posix().upper()] = path.read_bytes()
-sources = ["dev/build.bat", "dev/hello/hello.asm", "dev/tour/tour.asm", "dev/sysinfo/sysinfo.asm", "test/dosprobe.asm",
+sources = ["dev/build.bat", "dev/DDK.md", "dev/hello/hello.asm", "dev/tour/tour.asm", "dev/sysinfo/sysinfo.asm", "test/dosprobe.asm",
+           "test/ddk16.asm", "test/ddkvxd.asm",
            "vxd/hvbios.asm", "vxd/hyperv.asm", "vxd/hvdos.asm", "vxd/hvinfo.asm"]
 for folder in ("dev/include", "vxd/include", "vxd/hyperv", "vxd/dos"):
     sources.extend(sorted(p.relative_to(here).as_posix() for p in (here / folder).glob("*.inc")))

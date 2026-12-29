@@ -62,7 +62,10 @@ for src in (
     "dev/tour/*.asm",
     "dev/sysinfo/*.asm",
     "dev/api.tsv",
+    "dev/DDK.md",
     "test/dosprobe.asm",
+    "test/ddk16.asm",
+    "test/ddkvxd.asm",
     "vxd/include/*.inc",
     "vxd/hyperv/*.inc",
     "vxd/dos/*.inc",
@@ -168,6 +171,7 @@ FASMG\SOURCE\DOS     Editable DOS sources with 8.3 include names
 FASMG\SOURCE.ZIP     Original source names and self-host dependencies
 FASMG\NAMES.TXT      Filename mapping for DOS
 INCLUDE              Win16 fasmg headers. Start with win16.inc or winall.inc
+DDK.MD               Display, multimedia and VxD guide. DDK16 and DDKVXD are build probes only.
 API.TSV              Tab-separated Win16 import names and prototype index
 HELLO, TOUR, SYSINFO Windows sample programs
 VXD, TEST            Hyper-V and DOS sources

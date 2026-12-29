@@ -24,6 +24,8 @@ try {
     Build-Module 'audio\hv31host.asm' 'HV31HOST.EXE' @()
     Build-Module 'vxd\hyperv.asm' 'HYPERV.386' @('-i','HVSOCK=1')
     Build-Module 'vxd\hvdos.asm' 'HVDOS.COM' @('-i','HVSOCK=1')
+    Build-Module 'audio\hvwave.asm' 'HVWAVE.DRV' @()
+    Build-Module 'audio\hwwtest.asm' 'HWWTEST.EXE' @()
     Build-Module 'audio\hvplay.asm' 'HVPLAY.EXE' $test
     Build-Module 'audio\hvplay.asm' 'HVPLAY.COM' (@('-i','DOS_PLAYER=1') + $test)
     Copy-Item -LiteralPath "$PSScriptRoot\Register-HV31.ps1" -Destination $dest

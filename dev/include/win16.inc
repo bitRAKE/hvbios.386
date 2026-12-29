@@ -1,7 +1,12 @@
 ; Windows 3.1 applications and DLLs. Add optional headers after this one.
 
 include 'ne.inc'
-include 'cpu/80286.inc'		; Windows 3.1 ran on a 286: no 32-bit registers, and conditional jumps reach 127 bytes
+if defined WIN16_386
+	include 'cpu/80386.inc'
+	use16
+else
+	include 'cpu/80286.inc'		; Windows 3.1 ran on a 286: no 32-bit registers, and conditional jumps reach 127 bytes
+end if
 include 'macro/@@.inc'
 
 include 'macro/struct.inc'

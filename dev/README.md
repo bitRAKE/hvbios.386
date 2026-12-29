@@ -1,5 +1,7 @@
 # Writing Windows 3.1 programs with fasmg
 
+See the [Windows 3.1 DDK guide](DDK.md) for VxD, display and multimedia driver interfaces and sparse NE exports.
+
 See the [Win16 header guide](WIN16.md) and [API index](api.tsv) for packed structures, calling conventions, optional headers and verification.
 
 [flat assembler g](https://github.com/tgrysztar/fasmg) has a DOS version that needs a 32-bit DPMI host. Windows 3.1x in

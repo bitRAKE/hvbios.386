@@ -58,6 +58,7 @@ NE.SEGMENTS = 0
 NE.RESOURCES = 0
 NE.MODULES = 0
 NE.EXPORTS = 0
+NE.lastordinal = 0
 NE.DATA_SEGMENT = 0
 NE.HEAP = 1024
 NE.STACK = 8192
@@ -208,15 +209,31 @@ end macro
 
 ; ---- exports and imports ------------------------------------------------------------------------
 
+; Driver exports can leave gaps. Declare them in ascending ordinal order.
+; publicname lets an internal label differ from the resident name.
+macro exportat? number*, item*, publicname
+	NE.nextordinal = number
+	if NE.nextordinal <= NE.lastordinal | NE.nextordinal > 65535
+		err 'export ordinals must increase and fit in 1..65535'
+	end if
+	NE.lastordinal = NE.nextordinal
+	NE.EXPORTS = NE.EXPORTS + 1
+	repeat 1, n:NE.EXPORTS
+		match name, publicname
+			NE.uppercase name
+		else
+			NE.uppercase item
+		end match
+		NE.exp#n.name := NE.text
+		NE.exp#n.ordinal := NE.lastordinal
+		NE.exp#n.segment := NE.SEGMENTS
+		NE.exp#n.offset := item
+	end repeat
+end macro
+
 macro export? names*&
 	iterate item, names
-		NE.EXPORTS = NE.EXPORTS + 1
-		repeat 1, n:NE.EXPORTS
-			NE.uppercase item
-			NE.exp#n.name := NE.text
-			NE.exp#n.segment := NE.SEGMENTS
-			NE.exp#n.offset := item
-		end repeat
+		exportat NE.lastordinal+1, item
 	end iterate
 end macro
 
@@ -437,7 +454,7 @@ postpone
 		dw 0
 		repeat NE.EXPORTS, n:1
 			db lengthof NE.exp#n.name, NE.exp#n.name
-			dw n
+			dw NE.exp#n.ordinal
 		end repeat
 		db 0
 
@@ -451,13 +468,34 @@ postpone
 		emit sizeof NE.names: NE.block
 
 		NE.ENTRY_TABLE := $ - NE.BASE
-		if NE.EXPORTS
-			db NE.EXPORTS, 0FFh
-			repeat NE.EXPORTS, n:1
-				db 1, 0CDh,3Fh, NE.exp#n.segment
-				dw NE.exp#n.offset
-			end repeat
-		end if
+		; Each bundle holds up to 255 entries. Type zero skips unused
+		; ordinals, FFh holds movable entries. Count only real exports.
+		NE.previous = 0
+		NE.left = 0
+		repeat NE.EXPORTS, n:1
+			if NE.left = 0
+				NE.gap = NE.exp#n.ordinal - NE.previous - 1
+				while NE.gap > 255
+					db 255, 0
+					NE.gap = NE.gap - 255
+				end while
+				if NE.gap
+					db NE.gap, 0
+				end if
+				NE.left = 1
+				repeat NE.EXPORTS-n, m:n+1
+					if NE.left = 255 | NE.exp#m.ordinal <> NE.exp#n.ordinal + NE.left
+						break
+					end if
+					NE.left = NE.left + 1
+				end repeat
+				db NE.left, 0FFh
+			end if
+			db 1, 0CDh,3Fh, NE.exp#n.segment
+			dw NE.exp#n.offset
+			NE.previous = NE.exp#n.ordinal
+			NE.left = NE.left - 1
+		end repeat
 		db 0
 		NE.ENTRY_LENGTH := $ - NE.BASE - NE.ENTRY_TABLE
 
